@@ -6,7 +6,7 @@ Feito para o tablet Samsung Galaxy Tab S10 Lite, deitado ou em pé.
 ## Versões
 
 - **v0.01** – turmas, tarefas e notas (regra do SESI Gama: portfólio 60 + prova 40, média 70, recuperação semestral e final), boletim do ano, chamada, plano da aula, Resumo do dia e calendário com feriados. Dados salvos só no aparelho.
-- **v0.02** (em construção) – login e sincronização pelo Supabase; ficha do aluno.
+- **v0.02** – login com e-mail e senha, sincronização entre aparelhos pelo Supabase (com cópia no aparelho para usar sem internet), ficha do aluno, carômetro e rascunho de relatório individual.
 
 ## Privacidade
 

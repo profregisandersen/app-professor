@@ -110,7 +110,7 @@ button{cursor:pointer}
 .vazio{padding:22px;text-align:center;color:var(--cz);font-weight:700}
 .nota-ex{font-size:12px;color:var(--cz);font-weight:600}
 .cont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cont div{border-radius:12px;padding:8px 8px;font-weight:800;font-size:13px;border:2px solid;overflow-wrap:anywhere}
+.cont div{border-radius:12px;padding:8px 8px;font-weight:800;font-size:12.5px;border:2px solid;overflow-wrap:break-word}
 .cont b{display:block;font-size:24px;font-weight:900;line-height:1.1}
 .c-ok{background:var(--vb);color:var(--v);border-color:var(--v)}.c-ri{background:var(--ab);color:var(--a);border-color:var(--a)}.c-ba{background:var(--rb);color:var(--r);border-color:var(--r)}
 .scroll{overflow:auto;max-width:100%}
@@ -192,12 +192,39 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .kp button{height:54px;font-size:22px;font-weight:900;border-radius:12px;border:2px solid var(--ln);background:#fff;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.ava{border-radius:50%;object-fit:cover;background:#E4E8F7;color:var(--az);display:inline-grid;place-items:center;font-weight:900;flex:none;overflow:hidden}
+.lnk{border:0;background:none;padding:6px 0;font:inherit;font-weight:800;color:var(--ink);text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.lnk:hover{color:var(--az);text-decoration:underline}
+.chips{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800}
+.chips span{border-radius:999px;padding:3px 10px;background:#fff;border:1.5px solid var(--ln)}
+.fbar{display:flex;gap:10px;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.fbar>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fbar .par{height:110px;display:flex;align-items:flex-end;gap:6px}
+.fbar .par div{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:900}
+.fbar .par i{display:block;border-radius:6px 6px 0 0}
+.caro{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.caro button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--ink);padding:6px;border-radius:12px}
+.login{position:fixed;inset:0;background:var(--az);display:grid;place-items:center;padding:16px;z-index:70}
+.login[hidden]{display:none}
+.login .jan{width:min(440px,100%)}
+.msg{font-size:13px;font-weight:700;color:var(--r);min-height:18px}
+.msg.ok{color:var(--v)}
 </style>
+<div class="login" id="login" hidden><div class="jan"><div class="barra"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b style="font-size:14px">App do Professor</b></div>
+<form class="fm" data-form="login"><div style="display:flex;gap:12px;align-items:center"><img src="" id="loginFoto" alt="" style="width:56px;height:56px;border-radius:50%;border:3px solid var(--am)"><div><b style="font-size:18px">Entrar</b><div class="nota-ex">Com a conta, suas turmas ficam guardadas na nuvem e aparecem no tablet e no notebook.</div></div></div>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" minlength="6" required></label>
+<div class="msg" id="loginMsg" role="status"></div>
+<div class="acoes"><button type="button" class="btn" data-act="criarConta">Criar conta</button><button class="btn az">Entrar</button></div>
+<div class="acoes" style="justify-content:space-between"><button type="button" class="btn peq" style="border:0" data-act="esqueci">Esqueci a senha</button><button type="button" class="btn peq" style="border:0" data-act="semConta">Usar só neste aparelho</button></div></form></div></div>
 <div class="modal" id="modal" hidden><div class="caixa" role="dialog" aria-modal="true" id="caixa"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
+const SB_URL = 'https://bqqvdzbatvmwmywlgjcj.supabase.co';
+const SB_KEY = 'sb_publishable_Wzx8U1YRNrdhS8l8pkaG-g_5RIEnTX4';
+const VERSAO = 'v0.02';
 const AVATAR = 'data:image/jpeg;base64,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';
 const KEY = 'appProf.v1';
 const $ = (s, r = document) => r.querySelector(s);
@@ -249,14 +276,47 @@ function exemplo() {
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !S.turmas) S = exemplo();
-let salvoEm = null, tSalvar = null;
+let salvoEm = null, tSalvar = null, tPush = null, sb = null, sessao = null, sync = 'local', ultimoHash = null;
+S._meta = S._meta || {};
+const dadosSync = () => JSON.stringify({ ...S, ui: undefined, _meta: undefined });
+const hashDe = str => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return str.length + ':' + h; };
+function gravarLocal() { S._meta = S._meta || {}; try { localStorage.setItem(KEY, JSON.stringify(S)); salvoEm = new Date(); } catch (e) { toast('Não consegui salvar neste aparelho'); } }
 function salvar(rerender = true) {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); salvoEm = new Date(); } catch (e) { toast('Não consegui salvar neste aparelho'); }
+  S._meta = S._meta || {};
+  const h = hashDe(dadosSync());
+  if (h !== ultimoHash) { ultimoHash = h; S._meta.alteradoEm = new Date().toISOString(); S._meta.pendente = true; agendarEnvio(); }
+  gravarLocal();
   if (rerender) render(); else statusTxt();
+}
+function agendarEnvio() { clearTimeout(tPush); tPush = setTimeout(enviar, 1500); }
+async function enviar() {
+  if (!sb || !sessao) return statusTxt();
+  if (!navigator.onLine) { sync = 'offline'; return statusTxt(); }
+  sync = 'enviando'; statusTxt();
+  const { data, error } = await sb.from('app_estado').upsert({ user_id: sessao.user.id, dados: JSON.parse(dadosSync()), atualizado_em: new Date().toISOString() }).select('atualizado_em').single();
+  if (error) { sync = 'erro'; console.warn(error); return statusTxt(); }
+  S._meta.syncEm = data.atualizado_em; S._meta.pendente = false; S._meta.usuario = sessao.user.id; sync = 'ok'; gravarLocal(); statusTxt();
+}
+async function puxar() {
+  if (!sb || !sessao) return;
+  sync = 'enviando'; statusTxt();
+  const { data, error } = await sb.from('app_estado').select('dados, atualizado_em').eq('user_id', sessao.user.id).maybeSingle();
+  if (error) { sync = navigator.onLine ? 'erro' : 'offline'; console.warn(error); return statusTxt(); }
+  const outroUsuario = S._meta.usuario !== sessao.user.id;
+  if (data && (outroUsuario || !S._meta.pendente || new Date(data.atualizado_em) >= new Date(S._meta.alteradoEm || 0))) {
+    const ui = S.ui; S = data.dados; S.ui = ui; S._meta = { syncEm: data.atualizado_em, pendente: false, usuario: sessao.user.id };
+    ultimoHash = hashDe(dadosSync()); sync = 'ok'; gravarLocal(); render();
+  } else { S._meta.usuario = sessao.user.id; await enviar(); }
 }
 function salvarDepois() { clearTimeout(tSalvar); tSalvar = setTimeout(() => salvar(false), 500); }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200); }
-function statusTxt() { $('#status').innerHTML = 'v0.01 · dados neste aparelho<br>' + (salvoEm ? 'Salvo às ' + pad(salvoEm.getHours()) + ':' + pad(salvoEm.getMinutes()) : 'Pronto'); }
+function statusTxt() {
+  const hh = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+  const l2 = !sessao ? (salvoEm ? 'Salvo neste aparelho às ' + hh(salvoEm) : 'Só neste aparelho')
+    : sync === 'enviando' ? 'Sincronizando…' : sync === 'offline' ? 'Sem internet · salvo no aparelho' : sync === 'erro' ? 'Erro ao sincronizar · salvo no aparelho'
+    : S._meta.syncEm ? 'Sincronizado às ' + hh(new Date(S._meta.syncEm)) : 'Conectado';
+  $('#status').innerHTML = VERSAO + (sessao ? ' · na nuvem' : '') + '<br>' + l2;
+}
 
 const turma = id => S.turmas.find(t => t.id === id);
 function turmaAtual() { let t = turma(S.ui.turmaId); if (!t && S.turmas[0]) { t = S.turmas[0]; S.ui.turmaId = t.id; } return t; }
@@ -340,7 +400,8 @@ function render() {
   $('#nome').textContent = (P.titulo ? P.titulo + ' ' : '') + P.nome;
   $('#tags').innerHTML = P.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   document.querySelectorAll('.aba').forEach(b => b.setAttribute('aria-selected', b.dataset.v === S.ui.tab));
-  const v = { turmas: vTurmas, notas: vNotas, diario: vDiario, cal: vCal }[S.ui.tab]();
+  if (S.ui.tab === 'ficha' && !fichaAluno()) S.ui.tab = (S.ui.ficha && S.ui.ficha.volta) || 'notas';
+  const v = { turmas: vTurmas, notas: vNotas, diario: vDiario, cal: vCal, ficha: vFicha }[S.ui.tab]();
   $('#main').innerHTML = v.main; $('#side').innerHTML = v.side; $('#edge').innerHTML = v.edge || ''; $('#edge').className = 'edge ' + (v.edgeCls || '');
   statusTxt();
 }
@@ -369,8 +430,8 @@ function vTurmas() {
     '<div class="post" style="align-self:flex-start;max-width:460px">Dica: guarde em cada turma o código do portal da escola (ex.: 6_Ano_A_Mat). Ele será usado no lançamento das 12h30.</div>';
   if (!t) return { main, side: '' };
   const pei = t.alunos.filter(a => a.pei).length;
-  const side = '<div class="topo full"><h2 class="pill az">' + esc(t.nome) + ' · Alunos</h2><span class="sp"></span><button class="btn peq" data-act="ordenar">A–Z</button><button class="btn peq" data-act="colar">Colar lista</button><button class="btn peq am" data-act="alunoNovo">+ Aluno</button></div>' +
-    '<div class="jan lista full">' + (t.alunos.length ? t.alunos.map((a, i) => '<div class="lin"><span class="n">' + (i + 1) + '</span><button class="al" data-act="alunoRen" data-id="' + a.id + '" aria-label="Renomear ' + esc(a.nome) + '">' + esc(a.nome) + '</button>' +
+  const side = '<div class="topo full"><h2 class="pill az">' + esc(t.nome) + ' · Alunos</h2><span class="sp"></span><button class="btn peq" data-act="carometro">Carômetro</button><button class="btn peq" data-act="ordenar">A–Z</button><button class="btn peq" data-act="colar">Colar lista</button><button class="btn peq am" data-act="alunoNovo">+ Aluno</button></div>' +
+    '<div class="jan lista full">' + (t.alunos.length ? t.alunos.map((a, i) => '<div class="lin"><span class="n">' + (i + 1) + '</span><button class="al" data-act="ficha" data-t="' + t.id + '" data-a="' + a.id + '" aria-label="Abrir ficha de ' + esc(a.nome) + '" style="display:flex;align-items:center;gap:8px">' + avatar(a, 30) + esc(a.nome) + '</button>' +
       '<button class="pei" data-act="pei" data-id="' + a.id + '" aria-pressed="' + !!a.pei + '" title="Aluno com PEI">PEI</button><button class="lixo" data-act="alunoDel" data-id="' + a.id + '" aria-label="Excluir ' + esc(a.nome) + '">' + LIXO + '</button></div>').join('')
       : '<div class="vazio">Nenhum aluno ainda. Use <b>Colar lista</b> para colar os nomes de uma vez.</div>') + '</div>' +
     '<div class="topo full" style="font-size:12px;font-weight:700;color:var(--cz)"><span>' + t.alunos.length + ' alunos · ' + pei + ' com PEI</span><span class="sp"></span><button class="btn peq per" data-act="turmaDel">Excluir turma</button></div>';
@@ -401,7 +462,7 @@ function vBim(t, bim, topo, edge) {
   }).join('') + '<th class="sep">Portf.<small>/' + R.port + '</small></th><th>Prova<small>/' + R.prova + '</small></th><th>Extra</th><th>Total</th><th>Falta</th><th>Situação</th></tr>';
   const rows = t.alunos.map((a, i) => {
     const c = calc[i];
-    return '<tr><td style="color:var(--cz);font-weight:700">' + (i + 1) + '</td><td class="nm">' + esc(a.nome) + (a.pei ? ' <span class="pei" aria-pressed="true" style="display:inline-grid;place-items:center;min-height:20px">PEI</span>' : '') + '</td>' +
+    return '<tr><td style="color:var(--cz);font-weight:700">' + (i + 1) + '</td><td class="nm"><button class="lnk" data-act="ficha" data-t="' + t.id + '" data-a="' + a.id + '">' + avatar(a, 26) + esc(a.nome) + '</button>' + (a.pei ? ' <span class="pei" aria-pressed="true" style="display:inline-grid;place-items:center;min-height:20px">PEI</span>' : '') + '</td>' +
       tks.map((k, j) => {
         const v = nota(k, a.id);
         const cls = v == null ? 'v' : k.tipo === 'extra' ? 'ex' : v === 0 ? 'ze' : v >= k.valor ? 'ok' : 'pa';
@@ -438,7 +499,7 @@ function vBoletim(t, topo, edge) {
   const recCel = (precisa, v, aid, k) => precisa ? '<button class="cel ' + (v == null ? 'v' : v >= (k === 'final' ? R.recFinalAprova : R.recSemAprova) ? 'ok' : 'ze') + '" data-act="rec" data-a="' + aid + '" data-k="' + k + '">' + (v == null ? 'lançar' : num(v)) + '</button>' : '<span style="color:#9AA0B2">–</span>';
   const rows = t.alunos.map((a, i) => {
     const c = an[i], b = c.b;
-    return '<tr><td style="color:var(--cz);font-weight:700">' + (i + 1) + '</td><td class="nm">' + esc(a.nome) + '</td>' +
+    return '<tr><td style="color:var(--cz);font-weight:700">' + (i + 1) + '</td><td class="nm"><button class="lnk" data-act="ficha" data-t="' + t.id + '" data-a="' + a.id + '">' + esc(a.nome) + '</button></td>' +
       [0, 1].map(j => '<td>' + (b[j].lanc ? num(b[j].total) : '–') + '</td>').join('') +
       '<td class="sep">' + semCel(c.s1, c.s1f, c.precisa1, b[0].lanc && b[1].lanc) + '</td><td>' + recCel(c.precisa1, c.r.s1, a.id, 's1') + '</td>' +
       [2, 3].map(j => '<td' + (j === 2 ? ' class="sep"' : '') + '>' + (b[j].lanc ? num(b[j].total) : '–') + '</td>').join('') +
@@ -512,6 +573,83 @@ function vCal() {
     '<div style="display:flex;flex-direction:column;gap:10px"><h2 class="pill" style="align-self:flex-start;font-size:16px">Próximos eventos</h2>' + (prox.length ? prox.map(([iso, e]) => '<div class="jan" style="border-width:2px;border-color:var(--ln);display:flex;gap:10px;align-items:center;padding:8px 10px;font-size:13px"><span class="ev t-' + e.tipo + '" style="font-size:12px">' + br(iso).slice(0, 5) + '</span><b>' + esc(e.titulo) + '</b></div>').join('') : '<div class="nota-ex">Nada nos próximos meses.</div>') + '</div>';
   const edge = MESES.map((mm, i) => '<button data-act="mesIr" data-v="' + y + '-' + pad(i + 1) + '" aria-current="' + (i + 1 === m) + '" aria-label="' + mm + '">' + mm.slice(0, 3).toUpperCase() + '</button>').join('');
   return { main, side, edge, edgeCls: 'meses' };
+}
+
+
+/* Ficha do aluno */
+function iniciais(nome) { return nome.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?'; }
+function avatar(a, sz, extra = '') { const st = 'width:' + sz + 'px;height:' + sz + 'px;' + extra; return a.foto ? '<img class="ava" src="' + a.foto + '" alt="" style="' + st + '">' : '<span class="ava" aria-hidden="true" style="' + st + 'font-size:' + Math.round(sz * .38) + 'px">' + esc(iniciais(a.nome)) + '</span>'; }
+function fichaAluno() { const f = S.ui.ficha; if (!f) return null; const t = turma(f.t); const a = t && t.alunos.find(x => x.id === f.a); return a ? { t, a } : null; }
+function idade(nasc) { if (!nasc) return null; const n = dataDe(nasc), h = new Date(); let i = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) i--; return i; }
+function dadosAluno(t, a) {
+  const an = calcAno(t, a.id);
+  const medias = [1, 2, 3, 4].map(b => { const tots = t.alunos.map(x => calcBim(t, b, x.id)).filter(c => c.lanc).map(c => c.total); return tots.length ? tots.reduce((s, x) => s + x, 0) / tots.length : null; });
+  const naoEnt = S.tarefas.filter(k => k.turmaId === t.id && k.tipo === 'portfolio' && nota(k, a.id) === 0).sort((x, y) => (x.data || '').localeCompare(y.data || ''));
+  const keys = Object.keys(S.aulas).filter(k => k.startsWith(t.id + '|')).sort();
+  const faltas = keys.filter(k => S.aulas[k].faltas.includes(a.id)).length;
+  const regs = []; keys.forEach(k => { const r = S.aulas[k], d = k.split('|')[1]; r.elogios.forEach(e => e.aluno === a.id && regs.push({ d, tipo: 'elogio', texto: e.texto })); r.ocorrencias.forEach(e => e.aluno === a.id && regs.push({ d, tipo: 'ocorrencia', texto: e.texto })); });
+  regs.sort((x, y) => y.d.localeCompare(x.d));
+  return { an, medias, naoEnt, aulas: keys.length, faltas, regs, elogios: regs.filter(r => r.tipo === 'elogio').length, ocorr: regs.filter(r => r.tipo === 'ocorrencia').length };
+}
+function vFicha() {
+  const { t, a } = fichaAluno(), D = dadosAluno(t, a), R = S.regra, n = t.alunos.indexOf(a) + 1, id = idade(a.nasc);
+  const pend = (D.an.precisa1 && D.an.r.s1 == null) || (D.an.precisa2 && D.an.r.s2 == null);
+  const barras = D.an.b.map((b, i) => {
+    if (!b.lanc) return '<div><div class="par" style="color:#9AA0B2;font-size:12px;font-weight:800">sem notas</div><span style="font-size:12px;font-weight:800;color:var(--cz)">' + (i + 1) + 'º bim.</span></div>';
+    const m = D.medias[i], ok = b.total >= R.media;
+    return '<div><div class="par"><div>' + num(b.total) + '<i style="width:28px;height:' + Math.min(100, Math.round(b.total)) + 'px;background:' + (ok ? '#7FD1CC' : '#F6A5A5') + ';border:2px solid ' + (ok ? 'var(--v)' : 'var(--r)') + ';border-bottom:0"></i></div><div style="font-size:11px;color:var(--cz)">' + num(m) + '<i style="width:18px;height:' + Math.min(100, Math.round(m)) + 'px;background:#C9D0EA"></i></div></div><span style="font-size:12px;font-weight:800;color:var(--cz)">' + (i + 1) + 'º bim.</span></div>';
+  }).join('');
+  const sem = (lbl, x, f, ok) => '<span>' + lbl + ': <b style="color:' + (f >= R.semMin ? 'var(--v)' : 'var(--r)') + '">' + (f !== x ? num(x) + ' → ' : '') + num(f) + ' de ' + R.semMin + '</b></span>';
+  const main = '<div class="topo"><button class="btn" data-act="fichaVoltar">‹ Voltar</button>' + avatar(a, 84, 'border:3px solid var(--am);box-shadow:0 0 0 2px var(--ink);') +
+    '<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px"><h1 class="pill" style="align-self:flex-start">' + esc(a.nome) + '</h1><div class="chips"><span style="background:var(--az);color:#fff;border-color:var(--az)">' + esc(t.nome) + ' · nº ' + n + '</span>' +
+    (a.nasc ? '<span>Nasceu em ' + br(a.nasc) + ' · ' + id + ' anos</span>' : '<span style="color:var(--cz)">Sem data de nascimento</span>') + (a.pei ? '<span style="background:#E4E8F7;color:var(--az);border-color:#E4E8F7">PEI</span>' : '') +
+    (pend ? '<span style="background:var(--ab);color:var(--a);border-color:var(--ab)">Rec. semestral pendente</span>' : '') + sitHtml(D.an.sit) + '</div></div><button class="btn" data-act="fichaEditar">Editar ficha</button></div>' +
+    '<div class="jan"><div class="barra">' + DOTS + '<b>Desempenho no ano</b></div><div class="corpo"><div class="fbar">' + barras + '</div><div class="leg"><span><i style="background:#F6A5A5;border-radius:2px"></i>' + esc(a.nome.split(' ')[0]) + '</span><span><i style="background:#C9D0EA;border-radius:2px"></i>Média da turma</span>' +
+    (D.an.b[0].lanc && D.an.b[1].lanc ? sem('1º semestre', D.an.s1, D.an.s1f) : '') + (D.an.b[2].lanc && D.an.b[3].lanc ? sem('2º semestre', D.an.s2, D.an.s2f) : '') + '</div></div></div>' +
+    '<div class="jan"><div class="barra verm">Trabalhos do portfólio não entregues · ' + D.naoEnt.length + '</div><div class="corpo">' +
+    (D.naoEnt.length ? D.naoEnt.map(k => '<div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--cl);padding-top:6px"><b>' + esc(k.nome) + '</b><span style="color:var(--cz)">' + k.bim + 'º bim.' + (k.data ? ' · ' + br(k.data).slice(0, 5) : '') + ' · vale ' + num(k.valor) + '</span></div>').join('') : '<div style="color:var(--cz)">Entregou todos os trabalhos lançados.</div>') + '</div></div>';
+  const pres = D.aulas ? Math.round((D.aulas - D.faltas) / D.aulas * 100) + '%' : '–';
+  const side = '<div class="cont full"><div style="background:#fff;border-color:var(--ink)"><b>' + pres + '</b>presença · ' + D.faltas + ' falta' + (D.faltas === 1 ? '' : 's') + '</div><div class="c-ok"><b>' + D.elogios + '</b>elogios</div><div class="c-ba"><b>' + D.ocorr + '</b>ocorrência' + (D.ocorr === 1 ? '' : 's') + '</div></div>' +
+    '<div class="jan"><div class="barra">' + DOTS + '<b>Sobre o aluno</b></div><div class="corpo"><span class="campo">GOSTOS E INTERESSES</span><div>' + (esc(a.gostos) || '<span style="color:var(--cz)">Não preenchido</span>') + '</div><span class="campo">O QUE AJUDA A APRENDER</span><div>' + (esc(a.ajuda) || '<span style="color:var(--cz)">Não preenchido</span>') + '</div></div></div>' +
+    (a.pei || a.adeq ? '<div class="jan"><div class="barra">' + DOTS + '<b>Inclusão · PEI</b></div><div class="corpo">' + [1, 2, 3].map(i => (a.adeq || {})['t' + i] ? '<span class="campo">ADEQUAÇÕES · ' + i + 'º TRIMESTRE</span><div>' + esc(a.adeq['t' + i]) + '</div>' : '').join('') + (Object.values(a.adeq || {}).some(Boolean) ? '' : '<div style="color:var(--cz)">Sem adequações registradas.</div>') + '</div></div>' : '') +
+    '<div class="jan"><div class="barra">' + DOTS + '<b>Elogios e ocorrências</b></div><div class="corpo">' + (D.regs.length ? D.regs.slice(0, 6).map(r => '<div><b style="color:' + (r.tipo === 'elogio' ? 'var(--v)">★ ' : 'var(--r)">● ') + br(r.d).slice(0, 5) + '</b> ' + esc(r.texto) + '</div>').join('') : '<div style="color:var(--cz)">Nada registrado no diário.</div>') + '</div></div>' +
+    '<div class="topo"><button class="btn az" data-act="relatorio">Gerar relatório do aluno</button><button class="btn" data-act="fichaBoletim">Ver boletim</button></div>';
+  return { main, side };
+}
+function textoRelatorio(t, a) {
+  const D = dadosAluno(t, a), R = S.regra, nome = a.nome.split(' ')[0], hojeBr = br(hoje());
+  const bims = D.an.b.map((b, i) => b.lanc ? (i + 1) + 'º bimestre: ' + num(b.total) + ' pontos (média da turma ' + num(D.medias[i]) + ')' : null).filter(Boolean);
+  const L = ['RELATÓRIO INDIVIDUAL — ' + a.nome + ' · ' + t.nome + ' · Matemática', 'Data: ' + hojeBr, ''];
+  L.push('1. Desempenho acadêmico');
+  L.push(bims.length ? bims.join('; ') + '. Situação no ano: ' + D.an.sit.toLowerCase() + '.' : 'Ainda não há notas lançadas.');
+  if (D.naoEnt.length) L.push('Trabalhos do portfólio não entregues: ' + D.naoEnt.map(k => k.nome + ' (' + k.bim + 'º bim.)').join(', ') + '.');
+  L.push('', '2. Participação e frequência');
+  L.push(D.aulas ? 'Presença de ' + Math.round((D.aulas - D.faltas) / D.aulas * 100) + '% (' + D.faltas + ' falta(s) em ' + D.aulas + ' aulas registradas).' : 'Frequência ainda não registrada no diário.');
+  const elog = D.regs.filter(r => r.tipo === 'elogio'), oc = D.regs.filter(r => r.tipo === 'ocorrencia');
+  if (elog.length) L.push('Pontos positivos registrados: ' + elog.map(r => r.texto).join(' ') );
+  L.push('', '3. Relação com colegas e comportamento');
+  L.push(oc.length ? oc.length + ' ocorrência(s) registrada(s): ' + oc.map(r => br(r.d) + ' – ' + r.texto).join(' ') : 'Nenhuma ocorrência registrada.');
+  const adeqs = [1, 2, 3].map(i => (a.adeq || {})['t' + i] ? i + 'º trimestre: ' + a.adeq['t' + i].replace(/[.\s]+$/, '') : null).filter(Boolean);
+  const temSec4 = !!(a.ajuda || adeqs.length);
+  if (temSec4) { L.push('', '4. Como ' + nome + ' aprende melhor'); if (a.ajuda) L.push(a.ajuda); if (adeqs.length) L.push('Adequações do PEI — ' + adeqs.join('; ') + '.'); }
+  L.push('', (temSec4 ? '5' : '4') + '. Encaminhamentos e sugestões para a família', '[Complete com as orientações do professor]');
+  return L.join('\n');
+}
+function modalFicha() {
+  const { a } = fichaAluno(), ad = a.adeq || {};
+  abrir('Editar ficha · ' + esc(a.nome), '<form class="fm" data-form="ficha"><div style="display:flex;gap:12px;align-items:center">' + avatar(a, 64) + '<div style="display:flex;flex-direction:column;gap:6px"><label class="btn peq" style="cursor:pointer">Escolher foto<input type="file" id="fotoAluno" accept="image/*" hidden></label>' + (a.foto ? '<button type="button" class="btn peq per" data-act="fotoAlunoDel">Remover foto</button>' : '') + '</div><div class="nota-ex" style="flex:1">Use foto só com a autorização de imagem da escola. Sem foto, aparecem as iniciais.</div></div>' +
+    '<div class="lin2"><label>Nome<input name="nome" required value="' + esc(a.nome) + '"></label><label>Data de nascimento<input name="nasc" type="date" value="' + esc(a.nasc || '') + '"></label></div>' +
+    '<label>Gostos e interesses<textarea name="gostos" rows="2">' + esc(a.gostos) + '</textarea></label><label>O que ajuda o aluno a aprender<textarea name="ajuda" rows="2">' + esc(a.ajuda) + '</textarea></label>' +
+    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="pei"' + (a.pei ? ' checked' : '') + ' style="width:22px;height:22px;accent-color:var(--az)"> Aluno com PEI</label>' +
+    [1, 2, 3].map(i => '<label>Adequações · ' + i + 'º trimestre<textarea name="t' + i + '" rows="2">' + esc(ad['t' + i]) + '</textarea></label>').join('') +
+    '<div class="nota-ex">O diagnóstico não fica no app: registre só as adequações e o que ajuda o aluno.</div><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar ficha</button></div></form>');
+}
+function modalCarometro() {
+  const t = turmaAtual();
+  abrir('Carômetro · ' + esc(t.nome), '<div class="fm"><div class="caro">' + t.alunos.map(a => '<button data-act="ficha" data-t="' + t.id + '" data-a="' + a.id + '">' + avatar(a, 76) + '<span>' + esc(a.nome) + '</span></button>').join('') + '</div></div>');
+}
+function telaLogin(msg = '', ok = false) {
+  $('#loginFoto').src = S.perfil.foto || AVATAR; $('#login').hidden = false; const m = $('#loginMsg'); m.textContent = msg; m.className = 'msg' + (ok ? ' ok' : '');
 }
 
 /* ---------- modais ---------- */
@@ -592,7 +730,8 @@ function modalConfig() {
     '<label>Etiquetas (separadas por vírgula)<input name="tags" value="' + esc(P.tags.join(', ')) + '"></label>' +
     '<h4>Regra de notas da escola</h4><div class="lin2">' + n('port', 'Portfólio vale') + n('prova', 'Prova vale') + n('media', 'Média do bimestre') + n('semMin', 'Mínimo do semestre') + n('recSemAprova', 'Rec. semestral aprova com') + n('anoMin', 'Mínimo do ano') + n('recFinalAprova', 'Rec. final aprova com') + '</div>' +
     '<div class="acoes"><button class="btn az">Salvar configurações</button></div>' +
-    '<h4>Cópia de segurança</h4><div class="nota-ex">Nesta versão os dados ficam só neste aparelho. Copie o backup de vez em quando e guarde (por exemplo, num e-mail para você).</div>' +
+    '<h4>Conta e sincronização</h4><div class="acoes" style="justify-content:flex-start;align-items:center">' + (sessao ? '<span class="nota-ex">Conectado como <b>' + esc(sessao.user.email) + '</b></span><button type="button" class="btn per peq" data-act="sair">Sair</button>' : (sb ? '<span class="nota-ex">Usando só neste aparelho.</span><button type="button" class="btn az peq" data-act="entrar">Entrar / criar conta</button>' : '<span class="nota-ex">Sincronização indisponível aqui (sem acesso ao Supabase).</span>')) + '</div>' +
+    '<h4>Cópia de segurança</h4><div class="nota-ex">Copie o backup de vez em quando e guarde (por exemplo, num e-mail para você).</div>' +
     '<div class="acoes" style="justify-content:flex-start"><button type="button" class="btn" data-act="backup">Copiar backup</button><button type="button" class="btn" data-act="excel">Copiar notas p/ Excel</button><button type="button" class="btn" data-act="restaurar">Restaurar backup</button></div>' +
     '<textarea id="bkTxt" rows="3" placeholder="O backup aparece aqui. Para restaurar, cole o texto e toque em Restaurar backup." style="font-size:12px"></textarea>' +
     '<h4>Apagar</h4><div class="acoes" style="justify-content:flex-start">' + (S.exemplo ? '<button type="button" class="btn per" data-act="apagarEx">Apagar dados de exemplo</button>' : '') + '<button type="button" class="btn per" data-act="apagarTudo">Apagar tudo</button></div></form>');
@@ -600,6 +739,29 @@ function modalConfig() {
 
 /* ---------- ações ---------- */
 const ACT = {
+  ficha: d => { const volta = S.ui.tab === 'ficha' ? (S.ui.ficha && S.ui.ficha.volta) : S.ui.tab; S.ui.ficha = { t: d.t, a: d.a, volta }; S.ui.tab = 'ficha'; fechar(); salvar(); $('#main').scrollTop = 0; },
+  fichaVoltar: () => { S.ui.tab = (S.ui.ficha && S.ui.ficha.volta) || 'notas'; salvar(); },
+  fichaEditar: () => modalFicha(),
+  fichaBoletim: () => { S.ui.turmaId = S.ui.ficha.t; S.ui.bim = 'B'; S.ui.tab = 'notas'; salvar(); },
+  fotoAlunoDel: () => { const f = fichaAluno(); delete f.a.foto; salvar(); modalFicha(); },
+  carometro: () => modalCarometro(),
+  relatorio: () => { const { t, a } = fichaAluno(); abrir('Relatório · ' + esc(a.nome), '<div class="fm"><div class="nota-ex">Rascunho montado com os dados do app. Revise, complete os encaminhamentos e copie.</div><textarea id="relTxt" rows="16" style="font-size:14px">' + esc(textoRelatorio(t, a)) + '</textarea><div class="acoes"><button class="btn az" data-act="copiar" data-src="relTxt">Copiar texto</button></div></div>'); },
+  entrar: () => { fechar(); telaLogin(); },
+  semConta: () => { S._meta.semConta = true; gravarLocal(); $('#login').hidden = true; render(); },
+  sair: async () => { await sb.auth.signOut(); sessao = null; fechar(); toast('Você saiu da conta. Os dados continuam neste aparelho.'); render(); },
+  criarConta: async () => {
+    const f = new FormData($('#login form')), email = f.get('email').trim(), senha = f.get('senha');
+    if (!email || senha.length < 6) return telaLogin('Informe o e-mail e uma senha com pelo menos 6 caracteres.');
+    telaLogin('Criando conta…', true);
+    const { data, error } = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) return telaLogin('Não deu certo: ' + error.message);
+    if (!data.session) telaLogin('Conta criada! Abra o e-mail de confirmação que o Supabase enviou e depois volte aqui para entrar.', true);
+  },
+  esqueci: async () => {
+    const email = new FormData($('#login form')).get('email').trim(); if (!email) return telaLogin('Digite seu e-mail acima e toque de novo em "Esqueci a senha".');
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    telaLogin(error ? 'Não deu certo: ' + error.message : 'Enviamos um link para trocar a senha no seu e-mail.', !error);
+  },
   aba: d => { S.ui.tab = d.v; salvar(); },
   config: () => modalConfig(),
   fechar: () => fechar(),
@@ -666,6 +828,19 @@ const ACT = {
   apagarTudo: () => confirma('Apagar <b>todos</b> os dados deste aparelho (turmas, notas, diário e calendário)? Copie o backup antes se precisar.', () => { const p = S.perfil, r = S.regra; S = exemplo(); S.perfil = p; S.regra = r; S.turmas = []; S.tarefas = []; S.notas = {}; S.exemplo = false; S.ui.tab = 'turmas'; salvar(); toast('Tudo apagado'); }, 'Apagar tudo')
 };
 const FORM = {
+  login: async f => {
+    if (!sb) return telaLogin('Sem acesso ao Supabase agora. Use só neste aparelho.');
+    telaLogin('Entrando…', true);
+    const { error } = await sb.auth.signInWithPassword({ email: f.get('email').trim(), password: f.get('senha') });
+    if (error) telaLogin(error.message.includes('Invalid') ? 'E-mail ou senha incorretos.' : error.message.includes('confirm') ? 'Confirme seu e-mail antes de entrar.' : 'Não deu certo: ' + error.message);
+  },
+  novaSenha: async f => { const { error } = await sb.auth.updateUser({ password: f.get('senha') }); if (error) return toast('Não deu certo: ' + error.message); fechar(); toast('Senha trocada!'); },
+  ficha: f => {
+    const { a } = fichaAluno();
+    a.nome = f.get('nome').trim() || a.nome; a.nasc = f.get('nasc') || ''; a.gostos = f.get('gostos').trim(); a.ajuda = f.get('ajuda').trim(); a.pei = !!f.get('pei');
+    a.adeq = { t1: f.get('t1').trim(), t2: f.get('t2').trim(), t3: f.get('t3').trim() };
+    fechar(); salvar(); toast('Ficha salva');
+  },
   turma: f => {
     const id = f.get('id'), hor = f.getAll('h').map(x => { const [d, a] = x.split('-').map(Number); return { d, a }; });
     const dados = { nome: f.get('nome').trim(), codigo: f.get('codigo').trim(), turno: f.get('turno'), horario: hor };
@@ -710,6 +885,12 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => { const k = e.target.dataset.plano; if (!k) return; reg(true).plano[k] = e.target.value; salvarDepois(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) fechar(); });
+function reduzir(f, s, fn) {
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { const c = document.createElement('canvas'), m = Math.min(img.width, img.height); c.width = c.height = s; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s); URL.revokeObjectURL(url); fn(c.toDataURL('image/jpeg', .82)); };
+  img.onerror = () => toast('Não consegui abrir essa imagem'); img.src = url;
+}
+document.addEventListener('change', e => { if (e.target.id !== 'fotoAluno' || !e.target.files[0]) return; const fa = fichaAluno(); reduzir(e.target.files[0], 160, u => { fa.a.foto = u; salvar(); modalFicha(); toast('Foto salva'); }); });
 $('#btnFoto').addEventListener('click', () => $('#inFoto').click());
 $('#inFoto').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
@@ -722,7 +903,21 @@ $('#inFoto').addEventListener('change', e => {
   img.onerror = () => toast('Não consegui abrir essa imagem');
   img.src = url; e.target.value = '';
 });
+ultimoHash = hashDe(dadosSync());
 render();
+window.addEventListener('online', () => { if (sessao) (S._meta.pendente ? enviar() : puxar()); });
+window.addEventListener('offline', () => { sync = 'offline'; statusTxt(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && sessao && !S._meta.pendente) puxar(); });
+try { if (window.supabase && location.protocol.startsWith('http')) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
+if (sb) {
+  sb.auth.onAuthStateChange((ev, ses) => {
+    const antes = sessao; sessao = ses;
+    if (ev === 'PASSWORD_RECOVERY') abrir('Nova senha', '<form class="fm" data-form="novaSenha"><label>Nova senha<input name="senha" type="password" minlength="6" autocomplete="new-password" required></label><div class="acoes"><button class="btn az">Salvar senha</button></div></form>');
+    if (ses && !antes) { $('#login').hidden = true; setTimeout(puxar, 0); }
+    if (!ses) { statusTxt(); }
+  });
+  sb.auth.getSession().then(({ data }) => { if (!data.session && !S._meta.semConta) telaLogin(); });
+}
 }
 </script>
 </body>
