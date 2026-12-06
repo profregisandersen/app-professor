@@ -1,2 +1,13 @@
-# app-professor
-App do Professor 2027 - turmas, notas, diario da aula e calendario (SESI Gama)
+# App do Professor 2027
+
+Aplicativo web do Prof. Régis Andersen (Matemática · SESI Gama) para organizar turmas, notas por bimestre, diário da aula e calendário.
+Feito para o tablet Samsung Galaxy Tab S10 Lite, deitado ou em pé.
+
+## Versões
+
+- **v0.01** – turmas, tarefas e notas (regra do SESI Gama: portfólio 60 + prova 40, média 70, recuperação semestral e final), boletim do ano, chamada, plano da aula, Resumo do dia e calendário com feriados. Dados salvos só no aparelho.
+- **v0.02** (em construção) – login e sincronização pelo Supabase; ficha do aluno.
+
+## Privacidade
+
+Este repositório guarda só o código. Nenhum dado de aluno fica no GitHub.
