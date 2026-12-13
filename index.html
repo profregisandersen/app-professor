@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#24357F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>App do Professor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -204,6 +207,16 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .fbar .par i{display:block;border-radius:6px 6px 0 0}
 .caro{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
 .caro button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--ink);padding:6px;border-radius:12px}
+.gtab{border-collapse:separate;border-spacing:3px;width:100%;font-size:12.5px;table-layout:fixed}
+.gtab th:first-child{width:58px}
+.gtab th{background:var(--az);color:#fff;font-weight:900;padding:6px 4px;border-radius:8px}
+.gtab th.hj{background:var(--am);color:var(--ink)}
+.gtab td.hr{font-weight:900;color:var(--cz);text-align:center;white-space:nowrap;width:56px}
+.gtab td.turno{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--az);padding:8px 4px 2px}
+.gcel{width:100%;min-height:40px;border-radius:9px;border:1.5px solid var(--ln);background:#fff;font-weight:800;font-size:12.5px;line-height:1.15;padding:4px;color:var(--ink)}
+.gcel.vz{color:#B4B9C9;border-style:dashed}
+.jorn{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr)) 52px;gap:4px;align-items:center;font-size:12px;font-weight:800}
+.jorn input{font:700 13px Nunito;text-align:center;padding:6px 2px;border:1.5px solid var(--ln);border-radius:8px;width:100%;min-height:36px}
 .login{position:fixed;inset:0;background:var(--az);display:grid;place-items:center;padding:16px;z-index:70}
 .login[hidden]{display:none}
 .login .jan{width:min(440px,100%)}
@@ -224,7 +237,7 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 {
 const SB_URL = 'https://bqqvdzbatvmwmywlgjcj.supabase.co';
 const SB_KEY = 'sb_publishable_Wzx8U1YRNrdhS8l8pkaG-g_5RIEnTX4';
-const VERSAO = 'v0.02';
+const VERSAO = 'v0.03';
 const AVATAR = 'data:image/jpeg;base64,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';
 const KEY = 'appProf.v1';
 const $ = (s, r = document) => r.querySelector(s);
@@ -305,7 +318,7 @@ async function puxar() {
   const outroUsuario = S._meta.usuario !== sessao.user.id;
   if (data && (outroUsuario || !S._meta.pendente || new Date(data.atualizado_em) >= new Date(S._meta.alteradoEm || 0))) {
     const ui = S.ui; S = data.dados; S.ui = ui; S._meta = { syncEm: data.atualizado_em, pendente: false, usuario: sessao.user.id };
-    ultimoHash = hashDe(dadosSync()); sync = 'ok'; gravarLocal(); render();
+    const mudou = migrar(); ultimoHash = hashDe(dadosSync()); sync = 'ok'; gravarLocal(); render(); if (mudou) { ultimoHash = null; salvar(); }
   } else { S._meta.usuario = sessao.user.id; await enviar(); }
 }
 function salvarDepois() { clearTimeout(tSalvar); tSalvar = setTimeout(() => salvar(false), 500); }
@@ -362,7 +375,7 @@ const sitHtml = s => '<span class="sit ' + SITC[s] + '">' + esc(s) + '</span>';
 function horTxt(t) {
   const por = {};
   t.horario.forEach(h => (por[h.d] = por[h.d] || []).push(h.a));
-  const s = Object.keys(por).sort().map(d => DIAS[d] + ' ' + por[d].sort((a, b) => a - b).map(a => a + 'ª').join(' e ')).join(' · ');
+  const s = Object.keys(por).sort().map(d => DIAS[d] + ' ' + por[d].sort((a, b) => a - b).map(a => aulaHora(a) || a + 'ª').join(', ')).join(' · ');
   return s || 'Sem horário cadastrado';
 }
 const corTurma = t => CORES[Math.max(0, S.turmas.indexOf(t)) % CORES.length];
@@ -391,6 +404,83 @@ function aulasDoDia(iso) {
   const dow = dataDe(iso).getDay(), out = [];
   S.turmas.forEach(t => t.horario.filter(h => h.d === dow).forEach(h => out.push({ t, a: h.a })));
   return out.sort((x, y) => x.a - y.a);
+}
+
+
+/* Grade horária */
+const ATIV = { 'Robótica': ['#F4B183', '#5A2A0A'], 'SESI Total': ['#3B6FD1', '#FFFFFF'], 'Monitoria': ['#D6E6F7', '#1B3A66'], 'Coord. coletiva': ['#FFFFFF', '#1C1C28'], 'Coord. individual': ['#FFFFFF', '#1C1C28'], 'Proctor': ['#E9E2F7', '#3E2A75'], 'Planejamento': ['#FFF0B8', '#6B5200'] };
+const PLANO_CAMPOS = [['competencia', 'COMPETÊNCIA'], ['habilidades', 'HABILIDADES (BNCC, ex.: EF06MA05)'], ['objetivo', 'OBJETIVO DA APRENDIZAGEM'], ['objeto', 'OBJETO DE CONHECIMENTO'], ['metodologia', 'METODOLOGIA'], ['adaptacao', 'ADAPTAÇÃO PARA ESTUDANTES NEURODIVERGENTES'], ['evidencias', 'EVIDÊNCIAS DE APRENDIZAGEM'], ['casa', 'TAREFA DE CASA']];
+const normT = x => String(x || '').toLowerCase().replace(/[°º\s.]/g, '');
+function gradeModelo() {
+  const M = { 1: ['6º A', '6º B', '6º B', '7º A', '7º A', '7º B'], 2: ['7º B', 'Robótica', 'Robótica', 'Robótica', 'Robótica', 'Robótica'], 3: ['7º B', '7º B', '6º B', '6º A', '6º A', '7º A'], 4: ['6º A', 'Robótica', 'Robótica', 'Robótica', 'Robótica', 'Robótica'], 5: ['7º B', '7º A', '7º A', '6º B', '6º B', '6º A'] };
+  const T = { 1: ['', 'SESI Total', 'SESI Total', 'Monitoria', '', ''], 2: ['', 'Coord. coletiva', 'Coord. coletiva', 'Monitoria', '', ''], 3: ['', 'Coord. individual', 'Monitoria', 'Monitoria', '', ''], 4: ['', 'Proctor', 'Proctor', 'Monitoria', '', ''], 5: ['', 'SESI Total', 'SESI Total', 'Monitoria', '', ''] };
+  const g = { carga: 40, turnos: [{ id: 'm', nome: 'Manhã', horas: ['07:10', '08:00', '08:50', '10:00', '10:50', '11:40'] }, { id: 't', nome: 'Tarde', horas: ['13:10', '14:00', '14:50', '16:00', '16:50', '17:40'] }], cel: {}, jornada: {} };
+  const por = (d, tu, arr) => arr.forEach((txt, i) => { if (!txt) return; const t = S.turmas.find(x => normT(x.nome) === normT(txt)); g.cel[d + '-' + tu + '-' + i] = t ? { turma: t.id } : { txt }; });
+  for (let d = 1; d <= 5; d++) { por(d, 'm', M[d]); por(d, 't', T[d]); g.jornada[d] = { m: ['07:10', '12:30'], t: ['14:00', '16:40'] }; }
+  return g;
+}
+const nManha = () => S.grade.turnos[0].horas.length;
+function aulaHora(a) { const g = S.grade; if (!g) return ''; const m = nManha(); return a <= m ? g.turnos[0].horas[a - 1] || '' : (g.turnos[1] ? g.turnos[1].horas[a - m - 1] || '' : ''); }
+function derivarHorario() {
+  S.turmas.forEach(t => t.horario = []);
+  const m = nManha();
+  Object.entries(S.grade.cel).forEach(([k, c]) => { if (!c.turma) return; const [d, tu, i] = k.split('-'), t = turma(c.turma); if (t) t.horario.push({ d: +d, a: tu === 'm' ? +i + 1 : m + +i + 1 }); });
+}
+function migrar() {
+  let mudou = false;
+  if (!S.grade) { S.grade = gradeModelo(); mudou = true; }
+  Object.values(S.aulas || {}).forEach(r => { const P = r.plano || {}; if (P.conteudo != null && P.objeto == null) { P.objeto = P.conteudo; delete P.conteudo; mudou = true; } if (P.bncc != null && P.habilidades == null) { P.habilidades = P.bncc; delete P.bncc; mudou = true; } });
+  derivarHorario();
+  return mudou;
+}
+const minutos = h => { const [a, b] = String(h || '').split(':').map(Number); return isNaN(a) ? 0 : a * 60 + (b || 0); };
+const hm = n => Math.floor(n / 60) + 'h' + pad(n % 60);
+function jornadaDia(d) { const j = S.grade.jornada[d] || {}; return ['m', 't'].reduce((s, k) => s + (j[k] ? Math.max(0, minutos(j[k][1]) - minutos(j[k][0])) : 0), 0); }
+function grupos(iso) {
+  const out = [];
+  aulasDoDia(iso).forEach(x => { const u = out[out.length - 1]; if (u && u.t === x.t && u.a2 === x.a - 1) u.a2 = x.a; else out.push({ t: x.t, a: x.a, a2: x.a }); });
+  return out;
+}
+function ehDupla(tid, iso, a) { const r = S.aulas[tid + '|' + iso + '|' + a]; if (r && r.dupla != null) return r.dupla; return grupos(iso).some(g => g.t.id === tid && g.a === a && g.a2 > g.a); }
+const rotAula = (a, dupla) => dupla ? a + 'ª e ' + (a + 1) + 'ª aulas' : a + 'ª aula';
+function vGrade() {
+  const g = S.grade, hj = new Date().getDay(), m = nManha();
+  const cel = (d, tu, i) => {
+    const k = d + '-' + tu + '-' + i, c = g.cel[k];
+    if (!c) return '<button class="gcel vz" data-act="gradeCel" data-k="' + k + '" aria-label="' + DIASL[d] + ' ' + g.turnos.find(x => x.id === tu).horas[i] + ': vazio">—</button>';
+    if (c.turma) { const t = turma(c.turma); if (!t) return '<button class="gcel vz" data-act="gradeCel" data-k="' + k + '">—</button>'; const cor = corTurma(t); return '<button class="gcel" data-act="gradeCel" data-k="' + k + '" style="border:2px solid ' + cor + ';box-shadow:inset 5px 0 0 ' + cor + '">' + esc(t.nome) + '<br><span style="font-weight:700;font-size:11px;color:var(--cz)">Matemática</span></button>'; }
+    const [bg, fg] = ATIV[c.txt] || ['#F1F2F5', '#1C1C28'];
+    return '<button class="gcel" data-act="gradeCel" data-k="' + k + '" style="background:' + bg + ';color:' + fg + ';border-color:' + (bg === '#FFFFFF' ? 'var(--ink)' : bg) + '">' + esc(c.txt) + '</button>';
+  };
+  let rows = '';
+  g.turnos.forEach(tu => {
+    rows += '<tr><td colspan="6" class="turno">' + tu.nome.toUpperCase() + '</td></tr>';
+    tu.horas.forEach((h, i) => { rows += '<tr><td class="hr">' + esc(h) + (tu.id === 'm' ? '<br><span style="font-size:10px;font-weight:700">' + (i + 1) + 'ª aula</span>' : '') + '</td>' + [1, 2, 3, 4, 5].map(d => '<td>' + cel(d, tu.id, i) + '</td>').join('') + '</tr>'; });
+  });
+  const total = [1, 2, 3, 4, 5].reduce((s, d) => s + jornadaDia(d), 0), alvo = g.carga * 60;
+  const main = '<div class="topo"><h1 class="pill">Grade horária</h1><span class="sub">Toque num horário para trocar a turma ou a atividade</span><span class="sp"></span>' + segCal() + '<button class="btn peq" data-act="gradeHoras">Editar horários</button></div>' +
+    '<div class="jan"><div class="barra">' + DOTS + '<b>' + esc(S.perfil.titulo + ' ' + S.perfil.nome) + '</b><span class="sp"></span><span>' + g.carga + 'h semanais</span></div><div class="scroll"><table class="gtab"><thead><tr><th>Horário</th>' + [1, 2, 3, 4, 5].map(d => '<th' + (d === hj ? ' class="hj"' : '') + '>' + DIASL[d] + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+    '<div class="leg">' + S.turmas.map(t => '<span><i style="background:' + corTurma(t) + '"></i>' + esc(t.nome) + '</span>').join('') + Object.keys(ATIV).map(k => '<span class="ev" style="background:' + ATIV[k][0] + ';color:' + ATIV[k][1] + ';border:1px solid var(--ln)">' + k + '</span>').join('') + '</div>';
+  const cont = S.turmas.map(t => '<div class="barh"><i style="width:10px;height:10px;border-radius:50%;background:' + corTurma(t) + '"></i><span style="flex:1">' + esc(t.nome) + '</span><b>' + t.horario.length + ' aulas</b></div>').join('');
+  const side = '<h2 class="pill az full" style="align-self:flex-start">Carga horária</h2><div class="jan full"><div class="corpo"><label class="campo">REGIME DE TRABALHO<select data-in="carga">' + [40, 30, 20].map(c => '<option value="' + c + '"' + (g.carga === c ? ' selected' : '') + '>' + c + ' horas semanais</option>').join('') + '</select></label>' +
+    '<div class="jorn" style="color:var(--cz);font-size:11px;text-align:center"><span></span><span style="grid-column:span 2">Manhã</span><span style="grid-column:span 2">Tarde</span><span style="text-align:right">Total</span></div>' +
+    [1, 2, 3, 4, 5].map(d => { const j = g.jornada[d] || { m: ['', ''], t: ['', ''] }; const inp = (tu, x) => '<input type="text" inputmode="numeric" maxlength="5" placeholder="--:--" data-in="jornada" data-d="' + d + '" data-tu="' + tu + '" data-x="' + x + '" value="' + esc((j[tu] || ['', ''])[x]) + '" aria-label="' + DIASL[d] + ' ' + (tu === 'm' ? 'manhã' : 'tarde') + ' ' + (x ? 'saída' : 'entrada') + '">'; return '<div class="jorn"><span>' + DIAS[d] + '</span>' + inp('m', 0) + inp('m', 1) + inp('t', 0) + inp('t', 1) + '<span style="text-align:right">' + hm(jornadaDia(d)) + '</span></div>'; }).join('') +
+    '<div style="display:flex;justify-content:space-between;font-weight:900;font-size:15px;border-top:2px solid var(--ink);padding-top:8px"><span>Total na semana</span><span style="color:' + (total === alvo ? 'var(--v)' : 'var(--r)') + '">' + hm(total) + ' de ' + g.carga + 'h00</span></div>' +
+    (total !== alvo ? '<div class="nota-ex">' + (total > alvo ? 'Passou ' + hm(total - alvo) : 'Faltam ' + hm(alvo - total)) + ' para fechar as ' + g.carga + 'h.</div>' : '') + '</div></div>' +
+    '<div class="jan full"><div class="barra">' + DOTS + '<b>Aulas por turma</b></div><div class="corpo">' + (cont || '<div style="color:var(--cz)">Nenhuma turma cadastrada.</div>') + '</div></div>';
+  return { main, side };
+}
+const segCal = () => '<span class="seg" role="group" aria-label="Ver" style="background:var(--az)"><button data-act="calModo" data-v="mes" aria-pressed="' + (S.ui.calModo !== 'grade') + '">Mês</button><button data-act="calModo" data-v="grade" aria-pressed="' + (S.ui.calModo === 'grade') + '">Grade horária</button></span>';
+function modalGradeCel(k) {
+  const [d, tu, i] = k.split('-'), g = S.grade, h = g.turnos.find(x => x.id === tu).horas[+i], c = g.cel[k] || {};
+  abrir(DIASL[d] + ' · ' + h, '<form class="fm" data-form="gradeTxt"><input type="hidden" name="k" value="' + k + '"><h4>Turma</h4><div class="topo">' + S.turmas.map(t => '<button type="button" class="chip" data-act="gradeSet" data-k="' + k + '" data-turma="' + t.id + '" aria-pressed="' + (c.turma === t.id) + '">' + esc(t.nome) + '</button>').join('') + '</div>' +
+    '<h4>Outra atividade</h4><div class="topo">' + Object.keys(ATIV).map(a => '<button type="button" class="chip" data-act="gradeSet" data-k="' + k + '" data-txt="' + a + '" aria-pressed="' + (c.txt === a) + '" style="background:' + ATIV[a][0] + ';color:' + ATIV[a][1] + '">' + a + '</button>').join('') + '</div>' +
+    '<div class="lin2"><label>Ou escreva a atividade<input name="txt" placeholder="Ex.: Reunião de pais" value="' + esc(c.txt && !ATIV[c.txt] ? c.txt : '') + '"></label><div style="display:flex;align-items:flex-end"><button class="btn az" style="width:100%">Usar este texto</button></div></div>' +
+    '<div class="acoes"><button type="button" class="btn per" data-act="gradeSet" data-k="' + k + '" data-vazio="1" style="margin-right:auto">Deixar vazio</button><button type="button" class="btn" data-act="fechar">Fechar</button></div></form>');
+}
+function modalGradeHoras() {
+  const g = S.grade;
+  abrir('Editar horários', '<form class="fm" data-form="gradeHoras"><div class="nota-ex">Escreva os horários de início das aulas, separados por vírgula. As aulas da manhã são numeradas na ordem (1ª, 2ª, 3ª...).</div>' + g.turnos.map(tu => '<label>' + tu.nome + '<input name="' + tu.id + '" value="' + esc(tu.horas.join(', ')) + '"></label>').join('') + '<div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar horários</button></div></form>');
 }
 
 /* ---------- render ---------- */
@@ -527,15 +617,16 @@ function vDiario() {
   if (!turma(S.ui.dTurma)) { const p = aulas[0]; S.ui.dTurma = p ? p.t.id : S.turmas[0].id; S.ui.dAula = p ? p.a : 1; }
   if (!S.ui.dAula) S.ui.dAula = 1;
   const t = turma(S.ui.dTurma), r = reg(false), d = dataDe(S.ui.dData);
-  const chips = aulas.map(x => '<button class="chip" data-act="dAula" data-t="' + x.t.id + '" data-a="' + x.a + '" aria-pressed="' + (x.t.id === t.id && x.a === S.ui.dAula) + '">' + esc(x.t.nome) + ' · ' + x.a + 'ª</button>').join('');
+  const dupla = ehDupla(t.id, S.ui.dData, S.ui.dAula);
+  const chips = grupos(S.ui.dData).map(x => '<button class="chip" data-act="dAula" data-t="' + x.t.id + '" data-a="' + x.a + '" aria-pressed="' + (x.t.id === t.id && x.a === S.ui.dAula) + '">' + esc(x.t.nome) + ' · ' + aulaHora(x.a) + (x.a2 > x.a ? ' · dupla' : '') + '</button>').join('');
   const feriado = eventosDe(S.ui.dData).filter(e => e.tipo === 'feriado' || e.tipo === 'facultativo');
   const nomeA = id => { const a = t.alunos.find(x => x.id === id); return a ? a.nome : 'Aluno removido'; };
   const lista = (arr, tipo) => arr.length ? arr.map((e, i) => '<div class="item"><p><b>' + esc(nomeA(e.aluno)) + '</b> ' + esc(e.texto) + '</p><button class="lixo" style="width:32px;height:32px" data-act="regDel" data-tipo="' + tipo + '" data-i="' + i + '" aria-label="Apagar">' + LIXO + '</button></div>').join('') : '<div style="color:var(--cz)">Nada registrado.</div>';
-  const main = '<div class="topo"><h1 class="pill">' + esc(t.nome) + ' · ' + S.ui.dAula + 'ª aula</h1><label class="sub" style="display:flex;align-items:center;gap:6px">' + DIASL[d.getDay()] + ',<input type="date" data-in="dData" value="' + S.ui.dData + '" style="font:800 14px Nunito;border:2px solid var(--ln);border-radius:10px;padding:6px 8px;min-height:40px"></label><span class="sp"></span>' + chips + '</div>' +
+  const main = '<div class="topo"><h1 class="pill">' + esc(t.nome) + ' · ' + rotAula(S.ui.dAula, dupla) + '</h1><button class="chip" data-act="dupla" aria-pressed="' + dupla + '" title="Marque quando forem duas aulas seguidas com o mesmo plano">' + (dupla ? '✓ Aula dupla' : 'Aula simples') + '</button><label class="sub" style="display:flex;align-items:center;gap:6px">' + DIASL[d.getDay()] + ',<input type="date" data-in="dData" value="' + S.ui.dData + '" style="font:800 14px Nunito;border:2px solid var(--ln);border-radius:10px;padding:6px 8px;min-height:40px"></label><span class="sp"></span>' + chips + '</div>' +
     (feriado.length ? '<div class="nota-ex" style="color:var(--r);font-weight:800">' + feriado.map(f => esc(f.titulo)).join(' · ') + '</div>' : '') +
     (!aulas.length ? '<div class="nota-ex">Sem aulas no horário deste dia. Escolha a turma e a aula abaixo.</div>' : '') +
     '<div class="topo" style="font-size:13px;font-weight:800;color:var(--cz)">Outra aula: <select data-in="dTurma" style="font:800 14px Nunito;min-height:40px;border:2px solid var(--ln);border-radius:10px;padding:0 8px">' + S.turmas.map(x => '<option value="' + x.id + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select>' +
-    '<select data-in="dAula" style="font:800 14px Nunito;min-height:40px;border:2px solid var(--ln);border-radius:10px;padding:0 8px">' + [1, 2, 3, 4, 5, 6, 7].map(n => '<option value="' + n + '"' + (n === S.ui.dAula ? ' selected' : '') + '>' + n + 'ª aula</option>').join('') + '</select></div>' +
+    '<select data-in="dAula" style="font:800 14px Nunito;min-height:40px;border:2px solid var(--ln);border-radius:10px;padding:0 8px">' + Array.from({ length: S.grade.turnos.reduce((s, x) => s + x.horas.length, 0) }, (_, i) => i + 1).map(n => '<option value="' + n + '"' + (n === S.ui.dAula ? ' selected' : '') + '>' + n + 'ª aula · ' + aulaHora(n) + '</option>').join('') + '</select></div>' +
     '<div class="jan"><div class="barra">' + DOTS + '<b style="font-size:14px">Chamada</b><span style="color:#C9D2F2">· toque no aluno para marcar falta</span><span class="sp"></span><span>' + (t.alunos.length - r.faltas.filter(f => t.alunos.some(a => a.id === f)).length) + ' presentes · ' + r.faltas.filter(f => t.alunos.some(a => a.id === f)).length + ' faltas</span><button class="btn peq am" data-act="todos">Todos presentes</button></div>' +
     (t.alunos.length ? '<div class="chamada">' + t.alunos.map((a, i) => { const f = r.faltas.includes(a.id); return '<button class="al-b" data-act="falta" data-id="' + a.id + '" aria-pressed="' + f + '"><i>' + (f ? 'F' : 'P') + '</i>' + (i + 1) + '. ' + esc(a.nome) + '</button>'; }).join('') + '</div>' : '<div class="vazio">Esta turma ainda não tem alunos.</div>') + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"><div class="jan"><div class="barra verde">★ Elogios da aula</div><div class="corpo"><div class="itens">' + lista(r.elogios, 'elogios') + '</div><button class="btn peq" style="align-self:flex-start;border-style:dashed;border-color:var(--v);color:var(--v)" data-act="regNovo" data-tipo="elogios">+ Elogio</button></div></div>' +
@@ -543,7 +634,7 @@ function vDiario() {
   const P = r.plano || {};
   const campo = (k, rot, area) => '<label class="campo">' + rot + (area ? '<textarea data-plano="' + k + '" rows="2">' + esc(P[k]) + '</textarea>' : '<input data-plano="' + k + '" value="' + esc(P[k]) + '">') + '</label>';
   const faltasHoje = Object.keys(S.aulas).filter(k => k.split('|')[1] === S.ui.dData).reduce((s, k) => s + S.aulas[k].faltas.length, 0);
-  const side = '<h2 class="pill az full" style="align-self:flex-start">Plano da aula</h2><div class="jan full"><div class="corpo">' + campo('conteudo', 'CONTEÚDO', 1) + campo('bncc', 'HABILIDADE BNCC (ex.: EF06MA05)') + campo('objetivo', 'OBJETIVO', 1) + campo('metodologia', 'METODOLOGIA E RECURSOS', 1) + campo('casa', 'TAREFA DE CASA', 1) +
+  const side = '<h2 class="pill az full" style="align-self:flex-start">Planejamento da aula</h2><div class="jan full"><div class="corpo"><div class="campo">DATA<span style="font-size:15px;font-weight:800;color:var(--ink);letter-spacing:0">' + DIASL[d.getDay()] + ', ' + br(S.ui.dData) + ' · ' + esc(t.nome) + ' · ' + rotAula(S.ui.dAula, dupla) + (dupla ? ' (aula dupla)' : ' (aula simples)') + '</span></div>' + PLANO_CAMPOS.map(([k, rot]) => campo(k, rot, k !== 'habilidades')).join('') +
     '<button class="btn peq" style="align-self:flex-start" data-act="copiarPlano">Copiar plano da aula anterior</button></div></div>' +
     '<div class="post">Hoje: ' + faltasHoje + ' falta' + (faltasHoje === 1 ? '' : 's') + ' registrada' + (faltasHoje === 1 ? '' : 's') + '. O envio automático das 12h30 entra numa próxima versão; por enquanto, use o Resumo do dia.</div>' +
     '<button class="btn az" style="align-self:flex-start" data-act="resumo">Ver Resumo do dia</button>';
@@ -552,6 +643,7 @@ function vDiario() {
 
 /* Calendário */
 function vCal() {
+  if (S.ui.calModo === 'grade') return vGrade();
   const [y, m] = S.ui.mes.split('-').map(Number), ini = new Date(y, m - 1, 1), off = ini.getDay(), dim = new Date(y, m, 0).getDate(), hj = hoje();
   const n = Math.ceil((off + dim) / 7) * 7;
   let cells = '';
@@ -563,13 +655,13 @@ function vCal() {
     cells += '<button class="dia' + (dow === 0 || dow === 6 ? ' fds' : '') + (iso === hj ? ' hoje' : '') + '" data-act="dia" data-d="' + iso + '" aria-label="' + dn + ' de ' + MESES[m - 1] + (evs.length ? ', ' + evs.length + ' evento(s)' : '') + '"><span class="nn"><b>' + dn + '</b><span class="sp"></span>' + dots + '</span>' +
       evs.slice(0, 2).map(e => '<span class="ev t-' + e.tipo + '">' + esc(e.titulo) + '</span>').join('') + (evs.length > 2 ? '<span class="ev" style="color:var(--cz)">+' + (evs.length - 2) + '</span>' : '') + '</button>';
   }
-  const main = '<div class="topo"><button class="btn peq" data-act="mes" data-v="-1" aria-label="Mês anterior">‹</button><h1 class="pill">' + MESES[m - 1] + ' ' + y + '</h1><button class="btn peq" data-act="mes" data-v="1" aria-label="Próximo mês">›</button><span class="sp"></span><button class="btn peq" data-act="mesHoje">Hoje</button><button class="btn az" data-act="dia" data-d="' + hj + '">+ Evento</button></div>' +
+  const main = '<div class="topo"><button class="btn peq" data-act="mes" data-v="-1" aria-label="Mês anterior">‹</button><h1 class="pill">' + MESES[m - 1] + ' ' + y + '</h1><button class="btn peq" data-act="mes" data-v="1" aria-label="Próximo mês">›</button><span class="sp"></span>' + segCal() + '<button class="btn peq" data-act="mesHoje">Hoje</button><button class="btn az" data-act="dia" data-d="' + hj + '">+ Evento</button></div>' +
     '<div class="jan"><div class="mes">' + DIAS.map(d => '<div class="dsem">' + d + '</div>').join('') + cells + '</div></div>' +
     '<div class="leg">' + S.turmas.map(t => '<span><i style="background:' + corTurma(t) + '"></i>' + esc(t.nome) + '</span>').join('') + Object.keys(TIPOS).map(k => '<span class="ev t-' + k + '">' + TIPOS[k] + '</span>').join('') + '</div>';
   const aH = aulasDoDia(hj), prox = [];
   for (let i = 0; i < 120 && prox.length < 6; i++) { const d = new Date(); d.setDate(d.getDate() + i); const iso = isoDe(d); eventosDe(iso).forEach(e => prox.length < 6 && prox.push([iso, e])); }
   const side = '<div style="display:flex;flex-direction:column;gap:10px"><h2 class="pill az" style="align-self:flex-start">Hoje · ' + DIAS[new Date().getDay()] + ', ' + br(hj).slice(0, 5) + '</h2><div class="jan">' +
-    (aH.length && !ehFeriado(hj) ? aH.map(x => '<button class="linkb" data-act="abrirAula" data-t="' + x.t.id + '" data-a="' + x.a + '" data-d="' + hj + '"><span style="width:28px;color:var(--cz)">' + x.a + 'ª</span><i style="width:10px;height:10px;border-radius:50%;background:' + corTurma(x.t) + '"></i><span style="flex:1">' + esc(x.t.nome) + '</span><span style="font-size:12px;color:var(--az)">Abrir diário ›</span></button>').join('') : '<div class="vazio">Sem aulas hoje.</div>') + '</div></div>' +
+    (aH.length && !ehFeriado(hj) ? grupos(hj).map(x => '<button class="linkb" data-act="abrirAula" data-t="' + x.t.id + '" data-a="' + x.a + '" data-d="' + hj + '"><span style="width:52px;color:var(--cz)">' + aulaHora(x.a) + '</span><i style="width:10px;height:10px;border-radius:50%;background:' + corTurma(x.t) + '"></i><span style="flex:1">' + esc(x.t.nome) + (x.a2 > x.a ? ' · aula dupla' : '') + '</span><span style="font-size:12px;color:var(--az)">Abrir diário ›</span></button>').join('') : '<div class="vazio">Sem aulas hoje.</div>') + '</div></div>' +
     '<div style="display:flex;flex-direction:column;gap:10px"><h2 class="pill" style="align-self:flex-start;font-size:16px">Próximos eventos</h2>' + (prox.length ? prox.map(([iso, e]) => '<div class="jan" style="border-width:2px;border-color:var(--ln);display:flex;gap:10px;align-items:center;padding:8px 10px;font-size:13px"><span class="ev t-' + e.tipo + '" style="font-size:12px">' + br(iso).slice(0, 5) + '</span><b>' + esc(e.titulo) + '</b></div>').join('') : '<div class="nota-ex">Nada nos próximos meses.</div>') + '</div>';
   const edge = MESES.map((mm, i) => '<button data-act="mesIr" data-v="' + y + '-' + pad(i + 1) + '" aria-current="' + (i + 1 === m) + '" aria-label="' + mm + '">' + mm.slice(0, 3).toUpperCase() + '</button>').join('');
   return { main, side, edge, edgeCls: 'meses' };
@@ -664,7 +756,7 @@ function modalTurma(t) {
   for (let a = 1; a <= 7; a++) grade += '<span>' + a + 'ª</span>' + [1, 2, 3, 4, 5].map(d => '<label><input type="checkbox" name="h" value="' + d + '-' + a + '"' + sel(d, a) + ' aria-label="' + DIAS[d] + ' ' + a + 'ª aula"></label>').join('');
   abrir(t ? 'Editar turma' : 'Nova turma', '<form class="fm" data-form="turma"><input type="hidden" name="id" value="' + (t ? t.id : '') + '"><div class="lin2"><label>Nome da turma<input name="nome" required placeholder="6º A" value="' + esc(t && t.nome) + '"></label><label>Turno<select name="turno">' +
     ['Matutino', 'Vespertino', 'Integral'].map(x => '<option' + (t && t.turno === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label></div><label>Código no portal da escola<input name="codigo" placeholder="6_Ano_A_Mat" value="' + esc(t && t.codigo) + '"></label>' +
-    '<h4>Horário semanal (marque as aulas desta turma)</h4><div class="hgrade">' + grade + '</div><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar turma</button></div></form>');
+    '<div class="nota-ex">O horário desta turma vem da <b>Grade horária</b> (aba Calendário → Grade horária).' + (t ? ' Hoje: ' + esc(horTxt(t)) + '.' : '') + '</div><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar turma</button></div></form>');
 }
 function modalTarefa(tk, tipoIni) {
   const t = turmaAtual(), bim = S.ui.bim, R = S.regra, tks = tarefasDe(t.id, bim).filter(x => !tk || x.id !== tk.id);
@@ -705,12 +797,13 @@ function kpSalvar(v, prox) {
 }
 function modalResumo() {
   const d = S.ui.dData, blocos = [], txt = [];
-  const keys = new Set(Object.keys(S.aulas).filter(k => k.split('|')[1] === d));
-  aulasDoDia(d).forEach(x => keys.add(x.t.id + '|' + d + '|' + x.a));
+  const gs = grupos(d), keys = new Set(gs.map(x => x.t.id + '|' + d + '|' + x.a));
+  Object.keys(S.aulas).filter(k => k.split('|')[1] === d).forEach(k => { const [tid, , a] = k.split('|'); if (!gs.some(x => x.t.id === tid && +a > x.a && +a <= x.a2)) keys.add(k); });
   [...keys].map(k => { const [tid, , a] = k.split('|'); return { t: turma(tid), a: +a, r: S.aulas[k] }; }).filter(x => x.t).sort((x, y) => x.a - y.a).forEach(({ t, a, r }) => {
+    const dp = ehDupla(t.id, d, a);
     const falt = r ? r.faltas.map(id => (t.alunos.find(x => x.id === id) || {}).nome).filter(Boolean) : [];
     const P = r ? r.plano || {} : {};
-    const linhas = [t.nome + (t.codigo ? ' (' + t.codigo + ')' : '') + ' · ' + a + 'ª aula', r ? 'Faltas (' + falt.length + '): ' + (falt.join(', ') || 'nenhuma') : 'Chamada ainda não feita', 'Conteúdo: ' + (P.conteudo || '—') + (P.bncc ? ' · ' + P.bncc : ''), 'Tarefa de casa: ' + (P.casa || '—')];
+    const linhas = [t.nome + (t.codigo ? ' (' + t.codigo + ')' : '') + ' · ' + rotAula(a, dp) + ' · ' + aulaHora(a) + (dp ? ' (aula dupla)' : ''), r ? 'Faltas (' + falt.length + '): ' + (falt.join(', ') || 'nenhuma') : 'Chamada ainda não feita', 'Objeto de conhecimento: ' + (P.objeto || '—') + (P.habilidades ? ' · ' + P.habilidades : ''), 'Tarefa de casa: ' + (P.casa || '—')];
     txt.push(linhas.join('\n'));
     blocos.push('<div class="jan" style="border-width:2px"><div class="corpo" style="font-size:13.5px">' + linhas.map((l, i) => i ? '<div>' + esc(l) + '</div>' : '<b>' + esc(l) + '</b>').join('') + '</div></div>');
   });
@@ -739,6 +832,11 @@ function modalConfig() {
 
 /* ---------- ações ---------- */
 const ACT = {
+  calModo: d => { S.ui.calModo = d.v; salvar(); },
+  gradeCel: d => modalGradeCel(d.k),
+  gradeHoras: () => modalGradeHoras(),
+  gradeSet: d => { if (d.vazio) delete S.grade.cel[d.k]; else S.grade.cel[d.k] = d.turma ? { turma: d.turma } : { txt: d.txt }; derivarHorario(); fechar(); salvar(); },
+  dupla: () => { const r = reg(true), atual = ehDupla(S.ui.dTurma, S.ui.dData, S.ui.dAula); r.dupla = !atual; salvar(); toast(r.dupla ? 'Marcada como aula dupla' : 'Marcada como aula simples'); },
   ficha: d => { const volta = S.ui.tab === 'ficha' ? (S.ui.ficha && S.ui.ficha.volta) : S.ui.tab; S.ui.ficha = { t: d.t, a: d.a, volta }; S.ui.tab = 'ficha'; fechar(); salvar(); $('#main').scrollTop = 0; },
   fichaVoltar: () => { S.ui.tab = (S.ui.ficha && S.ui.ficha.volta) || 'notas'; salvar(); },
   fichaEditar: () => modalFicha(),
@@ -769,7 +867,7 @@ const ACT = {
   turmaEditar: d => modalTurma(turma(d.id)),
   turmaSel: d => { S.ui.turmaId = d.id; salvar(); },
   irNotas: d => { S.ui.turmaId = d.id; S.ui.tab = 'notas'; salvar(); },
-  turmaDel: () => { const t = turmaAtual(); confirma('Excluir a turma <b>' + esc(t.nome) + '</b>, com todos os alunos, tarefas, notas e registros? Não dá para desfazer.', () => { S.turmas = S.turmas.filter(x => x !== t); S.tarefas = S.tarefas.filter(k => k.turmaId !== t.id); Object.keys(S.aulas).forEach(k => k.startsWith(t.id + '|') && delete S.aulas[k]); delete S.recs[t.id]; S.ui.turmaId = null; salvar(); toast('Turma excluída'); }); },
+  turmaDel: () => { const t = turmaAtual(); confirma('Excluir a turma <b>' + esc(t.nome) + '</b>, com todos os alunos, tarefas, notas e registros? Não dá para desfazer.', () => { S.turmas = S.turmas.filter(x => x !== t); Object.keys(S.grade.cel).forEach(k => S.grade.cel[k].turma === t.id && delete S.grade.cel[k]); S.tarefas = S.tarefas.filter(k => k.turmaId !== t.id); Object.keys(S.aulas).forEach(k => k.startsWith(t.id + '|') && delete S.aulas[k]); delete S.recs[t.id]; S.ui.turmaId = null; salvar(); toast('Turma excluída'); }); },
   alunoNovo: () => abrir('Novo aluno', '<form class="fm" data-form="aluno"><label>Nome do aluno<input name="nome" required></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Adicionar</button></div></form>'),
   alunoRen: d => { const a = turmaAtual().alunos.find(x => x.id === d.id); abrir('Renomear aluno', '<form class="fm" data-form="aluno"><input type="hidden" name="id" value="' + a.id + '"><label>Nome do aluno<input name="nome" required value="' + esc(a.nome) + '"></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar</button></div></form>'); },
   colar: () => abrir('Colar lista de alunos', '<form class="fm" data-form="colar"><label>Um nome por linha (números e marcadores no começo são ignorados)<textarea name="lista" rows="10" required></textarea></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Adicionar alunos</button></div></form>'),
@@ -799,7 +897,7 @@ const ACT = {
   regDel: d => { const r = reg(true); r[d.tipo].splice(+d.i, 1); salvar(); },
   copiarPlano: () => {
     const k0 = regKey(), [tid, data, au] = k0.split('|');
-    const ant = Object.keys(S.aulas).filter(k => { const [t2, d2, a2] = k.split('|'); return t2 === tid && (d2 < data || (d2 === data && +a2 < +au)) && S.aulas[k].plano && S.aulas[k].plano.conteudo; }).sort((x, y) => { const [, dx, ax] = x.split('|'), [, dy, ay] = y.split('|'); return dx.localeCompare(dy) || ax - ay; }).pop();
+    const ant = Object.keys(S.aulas).filter(k => { const [t2, d2, a2] = k.split('|'); return t2 === tid && (d2 < data || (d2 === data && +a2 < +au)) && S.aulas[k].plano && Object.values(S.aulas[k].plano).some(Boolean); }).sort((x, y) => { const [, dx, ax] = x.split('|'), [, dy, ay] = y.split('|'); return dx.localeCompare(dy) || ax - ay; }).pop();
     if (!ant) return toast('Nenhum plano anterior desta turma');
     reg(true).plano = { ...S.aulas[ant].plano }; salvar(); toast('Plano copiado de ' + br(ant.split('|')[1]));
   },
@@ -820,7 +918,7 @@ const ACT = {
     const tx = $('#bkTxt'); tx.value = linhas.join('\n');
     try { await navigator.clipboard.writeText(tx.value); toast(t.nome + ' · ' + bim + 'º bim. copiado: cole no Excel'); } catch (e) { tx.select(); toast('Tabela no campo abaixo: copie e cole no Excel'); }
   },
-  restaurar: () => { let novo; try { novo = JSON.parse($('#bkTxt').value); } catch (e) { return toast('Cole um backup válido no campo'); } if (!novo || !novo.turmas || !novo.regra) return toast('Esse texto não parece um backup do app'); confirma('Substituir todos os dados deste aparelho pelo backup colado?', () => { S = novo; salvar(); toast('Backup restaurado'); }, 'Restaurar'); },
+  restaurar: () => { let novo; try { novo = JSON.parse($('#bkTxt').value); } catch (e) { return toast('Cole um backup válido no campo'); } if (!novo || !novo.turmas || !novo.regra) return toast('Esse texto não parece um backup do app'); confirma('Substituir todos os dados deste aparelho pelo backup colado?', () => { const ui = S.ui; S = novo; S.ui = S.ui || ui; S._meta = {}; migrar(); salvar(); toast('Backup restaurado'); }, 'Restaurar'); },
   apagarEx: () => confirma('Apagar os alunos, tarefas e notas de exemplo? As turmas continuam.', () => {
     const exT = S.tarefas.filter(k => k.ex).map(k => k.id); exT.forEach(id => delete S.notas[id]); S.tarefas = S.tarefas.filter(k => !k.ex);
     S.turmas.forEach(t => t.alunos = t.alunos.filter(a => !a.ex)); S.exemplo = false; salvar(); toast('Exemplos apagados');
@@ -828,6 +926,17 @@ const ACT = {
   apagarTudo: () => confirma('Apagar <b>todos</b> os dados deste aparelho (turmas, notas, diário e calendário)? Copie o backup antes se precisar.', () => { const p = S.perfil, r = S.regra; S = exemplo(); S.perfil = p; S.regra = r; S.turmas = []; S.tarefas = []; S.notas = {}; S.exemplo = false; S.ui.tab = 'turmas'; salvar(); toast('Tudo apagado'); }, 'Apagar tudo')
 };
 const FORM = {
+  gradeTxt: f => { const txt = f.get('txt').trim(); if (!txt) return toast('Escreva a atividade ou escolha uma opção'); S.grade.cel[f.get('k')] = { txt }; derivarHorario(); fechar(); salvar(); },
+  gradeHoras: f => {
+    const ok = h => /^\d{1,2}:\d{2}$/.test(h);
+    for (const tu of S.grade.turnos) {
+      const hs = f.get(tu.id).split(',').map(x => x.trim()).filter(Boolean);
+      if (!hs.every(ok)) return toast('Use o formato 07:10, 08:00, ...');
+      if (hs.length < tu.horas.length) Object.keys(S.grade.cel).forEach(k => { const [, t2, i] = k.split('-'); if (t2 === tu.id && +i >= hs.length) delete S.grade.cel[k]; });
+      tu.horas = hs.map(h => h.padStart(5, '0'));
+    }
+    derivarHorario(); fechar(); salvar(); toast('Horários salvos');
+  },
   login: async f => {
     if (!sb) return telaLogin('Sem acesso ao Supabase agora. Use só neste aparelho.');
     telaLogin('Entrando…', true);
@@ -842,9 +951,9 @@ const FORM = {
     fechar(); salvar(); toast('Ficha salva');
   },
   turma: f => {
-    const id = f.get('id'), hor = f.getAll('h').map(x => { const [d, a] = x.split('-').map(Number); return { d, a }; });
-    const dados = { nome: f.get('nome').trim(), codigo: f.get('codigo').trim(), turno: f.get('turno'), horario: hor };
-    if (id) Object.assign(turma(id), dados); else { const t = { id: uid(), alunos: [], ...dados }; S.turmas.push(t); S.ui.turmaId = t.id; }
+    const id = f.get('id');
+    const dados = { nome: f.get('nome').trim(), codigo: f.get('codigo').trim(), turno: f.get('turno') };
+    if (id) Object.assign(turma(id), dados); else { const t = { id: uid(), alunos: [], horario: [], ...dados }; S.turmas.push(t); S.ui.turmaId = t.id; }
     fechar(); salvar(); toast('Turma salva');
   },
   aluno: f => { const t = turmaAtual(), id = f.get('id'), nome = f.get('nome').trim(); if (id) t.alunos.find(a => a.id === id).nome = nome; else t.alunos.push({ id: uid(), nome, pei: false }); fechar(); salvar(); },
@@ -878,6 +987,8 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => { e.preventDefault(); const fn = FORM[e.target.dataset.form]; if (fn) fn(new FormData(e.target), e.target); });
 document.addEventListener('change', e => {
   const k = e.target.dataset.in; if (!k) return;
+  if (k === 'carga') { S.grade.carga = +e.target.value; return salvar(); }
+  if (k === 'jornada') { const { d, tu, x } = e.target.dataset; let v = e.target.value.trim().replace(/[^0-9:]/g, ''); if (/^\d{3,4}$/.test(v)) v = v.padStart(4, '0').replace(/(\d\d)(\d\d)/, '$1:$2'); if (v && !/^\d{1,2}:\d{2}$/.test(v)) { toast('Use o formato 07:10'); return render(); } e.target.value = v; const j = S.grade.jornada[d] = S.grade.jornada[d] || { m: ['', ''], t: ['', ''] }; j[tu] = j[tu] || ['', '']; j[tu][+x] = e.target.value; return salvar(); }
   if (k === 'dData') { if (e.target.value) { S.ui.dData = e.target.value; S.ui.dTurma = null; } }
   else if (k === 'dTurma') S.ui.dTurma = e.target.value;
   else if (k === 'dAula') S.ui.dAula = +e.target.value;
@@ -903,11 +1014,13 @@ $('#inFoto').addEventListener('change', e => {
   img.onerror = () => toast('Não consegui abrir essa imagem');
   img.src = url; e.target.value = '';
 });
+migrar();
 ultimoHash = hashDe(dadosSync());
 render();
 window.addEventListener('online', () => { if (sessao) (S._meta.pendente ? enviar() : puxar()); });
 window.addEventListener('offline', () => { sync = 'offline'; statusTxt(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && sessao && !S._meta.pendente) puxar(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 try { if (window.supabase && location.protocol.startsWith('http')) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
 if (sb) {
   sb.auth.onAuthStateChange((ev, ses) => {
