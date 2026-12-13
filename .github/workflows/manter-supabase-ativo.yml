@@ -1,0 +1,15 @@
+# Chama o Supabase a cada 3 dias para o projeto do plano grátis não pausar (ele pausa após 7 dias sem uso).
+name: Manter Supabase ativo
+on:
+  schedule:
+    - cron: "17 12 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar a função ping
+        run: |
+          curl -sS -f -X POST "https://bqqvdzbatvmwmywlgjcj.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_Wzx8U1YRNrdhS8l8pkaG-g_5RIEnTX4" \
+            -H "Content-Type: application/json" -d '{}'

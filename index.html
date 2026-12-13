@@ -74,12 +74,14 @@ button{cursor:pointer}
     </div>
     <span style="flex:1"></span>
     <div class="status" id="status">v0.01</div>
+    <button class="engr" data-act="busca" aria-label="Buscar aluno"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="engr" data-act="config" aria-label="Configurações"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <nav class="abas" role="tablist" aria-label="Abas do app">
     <button class="aba" role="tab" data-act="aba" data-v="turmas">Turmas</button>
     <button class="aba" role="tab" data-act="aba" data-v="notas">Tarefas e notas</button>
     <button class="aba" role="tab" data-act="aba" data-v="diario">Diário da aula</button>
+    <button class="aba" role="tab" data-act="aba" data-v="plan">Planejamento</button>
     <button class="aba" role="tab" data-act="aba" data-v="cal">Calendário</button>
   </nav>
   <main class="caderno">
@@ -193,7 +195,7 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .visor{font-size:40px;font-weight:900;text-align:center;padding:6px;border:2px solid var(--ink);border-radius:12px;background:var(--cl);min-height:64px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kp button{height:54px;font-size:22px;font-weight:900;border-radius:12px;border:2px solid var(--ln);background:#fff;color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .ava{border-radius:50%;object-fit:cover;background:#E4E8F7;color:var(--az);display:inline-grid;place-items:center;font-weight:900;flex:none;overflow:hidden}
 .lnk{border:0;background:none;padding:6px 0;font:inherit;font-weight:800;color:var(--ink);text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px}
@@ -217,6 +219,17 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .gcel.vz{color:#B4B9C9;border-style:dashed}
 .jorn{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr)) 52px;gap:4px;align-items:center;font-size:12px;font-weight:800}
 .jorn input{font:700 13px Nunito;text-align:center;padding:6px 2px;border:1.5px solid var(--ln);border-radius:8px;width:100%;min-height:36px}
+.desfazer{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 10px 8px 16px;border-radius:12px;font-weight:800;z-index:61;display:flex;gap:12px;align-items:center}
+.desfazer[hidden]{display:none}
+.sec{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--az);border-bottom:1.5px solid var(--ln);padding-bottom:3px;margin-top:4px}
+.ck{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;min-height:36px}
+.ck input{width:22px;height:22px;accent-color:var(--az)}
+.st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.st-dada{background:var(--vb);color:var(--v)}.st-ajustada{background:var(--ab);color:var(--a)}.st-nao{background:var(--rb);color:var(--r)}.st-prev{background:var(--cl);color:var(--cz)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;font-size:13px}
+.pgrid .campo{gap:2px}.pgrid .campo span{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0;white-space:pre-wrap}
+.pend{color:var(--r)!important;border-color:var(--r)!important}
+.t-aniver{background:#FBE0EC;color:#8A1A4B}
 .login{position:fixed;inset:0;background:var(--az);display:grid;place-items:center;padding:16px;z-index:70}
 .login[hidden]{display:none}
 .login .jan{width:min(440px,100%)}
@@ -231,13 +244,14 @@ table.gr{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 <div class="acoes" style="justify-content:space-between"><button type="button" class="btn peq" style="border:0" data-act="esqueci">Esqueci a senha</button><button type="button" class="btn peq" style="border:0" data-act="semConta">Usar só neste aparelho</button></div></form></div></div>
 <div class="modal" id="modal" hidden><div class="caixa" role="dialog" aria-modal="true" id="caixa"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="desfazer" id="desfazer" hidden><span id="desfazerTxt"></span><button class="btn peq am" data-act="desfazer">Desfazer</button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 const SB_URL = 'https://bqqvdzbatvmwmywlgjcj.supabase.co';
 const SB_KEY = 'sb_publishable_Wzx8U1YRNrdhS8l8pkaG-g_5RIEnTX4';
-const VERSAO = 'v0.03';
+const VERSAO = 'v0.04';
 const AVATAR = 'data:image/jpeg;base64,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';
 const KEY = 'appProf.v1';
 const $ = (s, r = document) => r.querySelector(s);
@@ -253,7 +267,7 @@ const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const DIASL = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 const CORES = ['#24357F', '#1A9A9A', '#E07A1F', '#7A4FB5', '#C2185B', '#2E7D32', '#8D6E00', '#455A64'];
-const TIPOS = { atividade: 'Atividade', prova: 'Prova', escola: 'Viagem / escola', feriado: 'Feriado', facultativo: 'Ponto facultativo' };
+const TIPOS = { atividade: 'Atividade', prova: 'Prova', escola: 'Viagem / escola', feriado: 'Feriado', facultativo: 'Ponto facultativo', aniver: 'Aniversário' };
 const DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
 const LIXO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
@@ -308,7 +322,7 @@ async function enviar() {
   sync = 'enviando'; statusTxt();
   const { data, error } = await sb.from('app_estado').upsert({ user_id: sessao.user.id, dados: JSON.parse(dadosSync()), atualizado_em: new Date().toISOString() }).select('atualizado_em').single();
   if (error) { sync = 'erro'; console.warn(error); return statusTxt(); }
-  S._meta.syncEm = data.atualizado_em; S._meta.pendente = false; S._meta.usuario = sessao.user.id; sync = 'ok'; gravarLocal(); statusTxt();
+  S._meta.syncEm = data.atualizado_em; S._meta.pendente = false; S._meta.usuario = sessao.user.id; sync = 'ok'; gravarLocal(); statusTxt(); backupSeNecessario(false);
 }
 async function puxar() {
   if (!sb || !sessao) return;
@@ -398,7 +412,8 @@ function feriados(y) {
   add(mais(-48), 'Carnaval', 'facultativo'); add(mais(-47), 'Carnaval', 'facultativo'); add(mais(-2), 'Sexta-feira Santa'); add(mais(60), 'Corpus Christi', 'facultativo');
   return cacheF[y] = m;
 }
-const eventosDe = iso => [...(feriados(+iso.slice(0, 4))[iso] || []), ...S.eventos.filter(e => e.data === iso)];
+const aniversDe = iso => { const md = iso.slice(5); const out = []; S.turmas.forEach(t => t.alunos.forEach(a => a.nasc && a.nasc.slice(5) === md && out.push({ titulo: 'Aniv. ' + a.nome.split(' ')[0] + ' (' + t.nome + ')', tipo: 'aniver', fixo: true, aluno: a, turma: t }))); return out; };
+const eventosDe = iso => [...(feriados(+iso.slice(0, 4))[iso] || []), ...S.eventos.filter(e => e.data === iso), ...aniversDe(iso)];
 const ehFeriado = iso => (feriados(+iso.slice(0, 4))[iso] || []).some(e => e.tipo === 'feriado');
 function aulasDoDia(iso) {
   const dow = dataDe(iso).getDay(), out = [];
@@ -430,6 +445,8 @@ function migrar() {
   let mudou = false;
   if (!S.grade) { S.grade = gradeModelo(); mudou = true; }
   Object.values(S.aulas || {}).forEach(r => { const P = r.plano || {}; if (P.conteudo != null && P.objeto == null) { P.objeto = P.conteudo; delete P.conteudo; mudou = true; } if (P.bncc != null && P.habilidades == null) { P.habilidades = P.bncc; delete P.bncc; mudou = true; } });
+  Object.values(S.aulas || {}).forEach(r => { const P = r.plano || {}; if (P.objeto != null && P.previsto == null) { P.previsto = P.objeto; mudou = true; } if (r.chamada == null && r.faltas && r.faltas.length) { r.chamada = true; mudou = true; } });
+  if (!S.planMensal) { S.planMensal = {}; mudou = true; }
   derivarHorario();
   return mudou;
 }
@@ -491,7 +508,7 @@ function render() {
   $('#tags').innerHTML = P.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   document.querySelectorAll('.aba').forEach(b => b.setAttribute('aria-selected', b.dataset.v === S.ui.tab));
   if (S.ui.tab === 'ficha' && !fichaAluno()) S.ui.tab = (S.ui.ficha && S.ui.ficha.volta) || 'notas';
-  const v = { turmas: vTurmas, notas: vNotas, diario: vDiario, cal: vCal, ficha: vFicha }[S.ui.tab]();
+  const v = { turmas: vTurmas, notas: vNotas, diario: vDiario, cal: vCal, ficha: vFicha, plan: vPlan, busca: vTurmas }[S.ui.tab]();
   $('#main').innerHTML = v.main; $('#side').innerHTML = v.side; $('#edge').innerHTML = v.edge || ''; $('#edge').className = 'edge ' + (v.edgeCls || '');
   statusTxt();
 }
@@ -537,7 +554,7 @@ function vNotas() {
   const bim = S.ui.bim;
   const edge = [1, 2, 3, 4].map(b => '<button data-act="bim" data-v="' + b + '" aria-current="' + (bim === b) + '" aria-label="' + b + 'º bimestre">' + b + 'º</button>').join('') +
     '<button data-act="bim" data-v="B" aria-current="' + (bim === 'B') + '" aria-label="Boletim do ano">Ano</button>';
-  const topo = '<div class="topo"><h1 class="pill">' + esc(t.nome) + '</h1><span class="sub">Matemática · ' + (bim === 'B' ? 'boletim do ano' : bim + 'º bimestre') + '</span><span class="sp"></span>' + chipsTurmas('turmaSelN') + '</div>';
+  const topo = '<div class="topo"><h1 class="pill">' + esc(t.nome) + '</h1><span class="sub">Matemática · ' + (bim === 'B' ? 'boletim do ano' : bim + 'º bimestre') + '</span><button class="btn peq" data-act="relTurma">Relatório da turma</button><span class="sp"></span>' + chipsTurmas('turmaSelN') + '</div>';
   if (!t.alunos.length) return { main: topo + '<div class="jan"><div class="barra">' + DOTS + '</div><div class="vazio">Esta turma ainda não tem alunos.<br><br><button class="btn az" data-act="aba" data-v="turmas">Adicionar alunos em Turmas</button></div></div>', side: '', edge };
   return bim === 'B' ? vBoletim(t, topo, edge) : vBim(t, bim, topo, edge);
 }
@@ -618,7 +635,7 @@ function vDiario() {
   if (!S.ui.dAula) S.ui.dAula = 1;
   const t = turma(S.ui.dTurma), r = reg(false), d = dataDe(S.ui.dData);
   const dupla = ehDupla(t.id, S.ui.dData, S.ui.dAula);
-  const chips = grupos(S.ui.dData).map(x => '<button class="chip" data-act="dAula" data-t="' + x.t.id + '" data-a="' + x.a + '" aria-pressed="' + (x.t.id === t.id && x.a === S.ui.dAula) + '">' + esc(x.t.nome) + ' · ' + aulaHora(x.a) + (x.a2 > x.a ? ' · dupla' : '') + '</button>').join('');
+  const chips = grupos(S.ui.dData).map(x => { const pe = chamadaPendente(x.t.id, S.ui.dData, x.a); return '<button class="chip' + (pe ? ' pend' : '') + '" data-act="dAula" data-t="' + x.t.id + '" data-a="' + x.a + '" aria-pressed="' + (x.t.id === t.id && x.a === S.ui.dAula) + '">' + esc(x.t.nome) + ' · ' + aulaHora(x.a) + (x.a2 > x.a ? ' · dupla' : '') + (pe ? ' · sem chamada' : '') + '</button>'; }).join('');
   const feriado = eventosDe(S.ui.dData).filter(e => e.tipo === 'feriado' || e.tipo === 'facultativo');
   const nomeA = id => { const a = t.alunos.find(x => x.id === id); return a ? a.nome : 'Aluno removido'; };
   const lista = (arr, tipo) => arr.length ? arr.map((e, i) => '<div class="item"><p><b>' + esc(nomeA(e.aluno)) + '</b> ' + esc(e.texto) + '</p><button class="lixo" style="width:32px;height:32px" data-act="regDel" data-tipo="' + tipo + '" data-i="' + i + '" aria-label="Apagar">' + LIXO + '</button></div>').join('') : '<div style="color:var(--cz)">Nada registrado.</div>';
@@ -634,11 +651,84 @@ function vDiario() {
   const P = r.plano || {};
   const campo = (k, rot, area) => '<label class="campo">' + rot + (area ? '<textarea data-plano="' + k + '" rows="2">' + esc(P[k]) + '</textarea>' : '<input data-plano="' + k + '" value="' + esc(P[k]) + '">') + '</label>';
   const faltasHoje = Object.keys(S.aulas).filter(k => k.split('|')[1] === S.ui.dData).reduce((s, k) => s + S.aulas[k].faltas.length, 0);
-  const side = '<h2 class="pill az full" style="align-self:flex-start">Planejamento da aula</h2><div class="jan full"><div class="corpo"><div class="campo">DATA<span style="font-size:15px;font-weight:800;color:var(--ink);letter-spacing:0">' + DIASL[d.getDay()] + ', ' + br(S.ui.dData) + ' · ' + esc(t.nome) + ' · ' + rotAula(S.ui.dAula, dupla) + (dupla ? ' (aula dupla)' : ' (aula simples)') + '</span></div>' + PLANO_CAMPOS.map(([k, rot]) => campo(k, rot, k !== 'habilidades')).join('') +
+  const side = vPlanoAula(t, r, d, dupla, faltasHoje); return { main, side };
+}
+
+
+/* Plano de aula (como no portal) */
+function chamadaPendente(tid, iso, a) {
+  const r = S.aulas[tid + '|' + iso + '|' + a]; if (r && r.chamada) return false;
+  const h = hoje(); if (iso > h) return false; if (iso < h) return true;
+  const ag = new Date(); return minutos(aulaHora(a)) <= ag.getHours() * 60 + ag.getMinutes();
+}
+function linhaMensal(tid, iso) { return ((S.planMensal[tid] || {})[iso.slice(0, 7)] || []).find(x => x.data === iso); }
+function vPlanoAula(t, r, d, dupla, faltasHoje) {
+  const P = r.plano || {}, lm = linhaMensal(t.id, S.ui.dData);
+  const ta = (k, rows = 3) => '<textarea data-plano="' + k + '" rows="' + rows + '">' + esc(P[k]) + '</textarea>';
+  return '<h2 class="pill az full" style="align-self:flex-start">Plano de aula</h2><div class="jan full"><div class="corpo">' +
+    '<div class="campo">DATA E HORÁRIO<span style="font-size:15px;font-weight:800;color:var(--ink);letter-spacing:0">' + DIASL[d.getDay()] + ', ' + br(S.ui.dData) + ' · ' + aulaHora(S.ui.dAula) + ' · ' + esc(t.nome) + ' · ' + rotAula(S.ui.dAula, dupla) + '</span></div>' +
+    '<div class="sec">PREVISTO</div><div class="lin2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label class="campo">TIPO DE AULA<select data-plano="tipo">' + ['Teórica', 'Prática', 'Teórica e prática', 'Avaliação', 'Revisão'].map(o => '<option' + ((P.tipo || 'Teórica') === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label><label class="campo">AULA ONLINE (LINK)<input data-plano="online" type="url" inputmode="url" value="' + esc(P.online) + '" placeholder="https://"></label></div>' +
+    '<label class="campo">CONTEÚDO PREVISTO' + ta('previsto') + '</label>' +
+    (lm && !P.previsto ? '<button class="btn peq" style="align-self:flex-start" data-act="trazerMensal">Trazer do planejamento mensal</button>' : '') +
+    '<div class="sec">REALIZADO</div><div style="display:flex;gap:14px;flex-wrap:wrap"><label class="ck"><input type="checkbox" data-plano="reposicao"' + (P.reposicao ? ' checked' : '') + '>Aula de reposição</label><label class="ck"><input type="checkbox" data-plano="substituto"' + (P.substituto ? ' checked' : '') + '>Substituto</label></div>' +
+    (P.substituto ? '<label class="campo">NOME DO SUBSTITUTO<input data-plano="subNome" value="' + esc(P.subNome) + '"></label>' : '') +
+    '<label class="campo"><span style="display:flex;align-items:center;gap:8px">CONTEÚDO REALIZADO<button class="btn peq" style="min-height:28px;margin-left:auto" data-act="copiarPrev" title="Copiar o previsto para o realizado">» Igual ao previsto</button></span>' + ta('realizado') + '</label>' +
+    '<label class="campo">LIÇÃO DE CASA' + ta('casa', 2) + '</label>' +
     '<button class="btn peq" style="align-self:flex-start" data-act="copiarPlano">Copiar plano da aula anterior</button></div></div>' +
-    '<div class="post">Hoje: ' + faltasHoje + ' falta' + (faltasHoje === 1 ? '' : 's') + ' registrada' + (faltasHoje === 1 ? '' : 's') + '. O envio automático das 12h30 entra numa próxima versão; por enquanto, use o Resumo do dia.</div>' +
+    '<div class="post">Hoje: ' + faltasHoje + ' falta' + (faltasHoje === 1 ? '' : 's') + ' registrada' + (faltasHoje === 1 ? '' : 's') + '. Use o Resumo do dia para lançar no portal.</div>' +
     '<button class="btn az" style="align-self:flex-start" data-act="resumo">Ver Resumo do dia</button>';
+}
+
+/* Planejamento mensal */
+const PM_CAMPOS = [['competencia', 'Competência'], ['habilidades', 'Habilidades'], ['objetivo', 'Objetivo da aprendizagem'], ['objeto', 'Objeto de conhecimento'], ['metodologia', 'Metodologia'], ['adaptacao', 'Adaptação para estudantes neurodivergentes'], ['evidencias', 'Evidências de aprendizagem']];
+function linhasMes(tid, mes) { return (((S.planMensal || {})[tid] || {})[mes] || []).slice().sort((a, b) => (a.data || '').localeCompare(b.data || '')); }
+function aulaDada(tid, iso) {
+  const ks = Object.keys(S.aulas).filter(k => k.startsWith(tid + '|' + iso + '|'));
+  const txt = ks.map(k => (S.aulas[k].plano || {}).realizado).filter(Boolean).join(' / ');
+  return { feita: ks.some(k => S.aulas[k].chamada || (S.aulas[k].plano || {}).realizado), txt };
+}
+function statusLinha(tid, l) {
+  if (!l.data || l.data > hoje()) return ['prev', 'Prevista'];
+  if (l.ajuste) return ['ajustada', 'Dada com ajuste'];
+  return aulaDada(tid, l.data).feita ? ['dada', 'Dada como planejado'] : ['nao', 'Sem registro no diário'];
+}
+function vPlan() {
+  if (!S.turmas.length) return semTurma();
+  const t = turma(S.ui.pTurma) || turmaAtual(); S.ui.pTurma = t.id;
+  const mes = S.ui.pMes || hoje().slice(0, 7), [y, m] = mes.split('-').map(Number), ls = linhasMes(t.id, mes);
+  const cards = ls.map(l => {
+    const [sc, st] = statusLinha(t.id, l), dad = l.data ? aulaDada(t.id, l.data) : { txt: '' }, dd = l.data ? dataDe(l.data) : null;
+    const campos = PM_CAMPOS.filter(([k]) => l[k]).map(([k, r]) => '<div class="campo">' + r.toUpperCase() + '<span>' + esc(l[k]) + '</span></div>').join('');
+    return '<div class="jan"><div class="barra">' + DOTS + '<b style="font-size:14px">' + (dd ? DIAS[dd.getDay()] + ', ' + br(l.data) : 'Sem data') + '</b><span class="st st-' + sc + '">' + st + '</span><span class="sp"></span>' +
+      (l.data && l.data <= hoje() ? '<button class="btn peq" style="background:transparent;color:#fff;border-color:#fff" data-act="pmAjuste" data-id="' + l.id + '">' + (l.ajuste ? 'Tirar ajuste' : 'Marcar ajuste') + '</button>' : '') +
+      '<button class="btn peq am" data-act="pmEditar" data-id="' + l.id + '">Editar</button></div><div class="corpo">' + (campos ? '<div class="pgrid">' + campos + '</div>' : '<div style="color:var(--cz)">Toque em Editar para preencher esta aula.</div>') +
+      (l.data && l.data <= hoje() ? '<div style="border-top:1.5px dashed var(--ln);padding-top:8px;font-size:13px"><b style="color:var(--az)">Aula dada (diário):</b> ' + (dad.txt ? esc(dad.txt) : '<span style="color:var(--cz)">nenhum conteúdo realizado registrado</span>') + '</div>' : '') + '</div></div>';
+  }).join('');
+  const main = '<div class="topo"><h1 class="pill">Planejamento mensal</h1><span class="sp"></span>' + S.turmas.map(x => '<button class="chip" data-act="pmTurma" data-id="' + x.id + '" aria-pressed="' + (x.id === t.id) + '">' + esc(x.nome) + '</button>').join('') + '</div>' +
+    '<div class="topo"><button class="btn peq" data-act="pmMes" data-v="-1" aria-label="Mês anterior">‹</button><h2 class="pill az" style="margin:0">' + MESES[m - 1] + ' ' + y + ' · ' + esc(t.nome) + '</h2><button class="btn peq" data-act="pmMes" data-v="1" aria-label="Próximo mês">›</button><span class="sp"></span><button class="btn peq" data-act="pmGerar">Gerar as datas das aulas</button><button class="btn az" data-act="pmNova">+ Aula no planejamento</button></div>' +
+    (cards || '<div class="jan"><div class="vazio">Nenhuma aula planejada para ' + MESES[m - 1] + '.<br><br>Toque em <b>Gerar as datas das aulas</b> para criar uma linha para cada dia de aula desta turma no mês, conforme a grade horária.</div></div>');
+  const cont = { dada: 0, ajustada: 0, nao: 0, prev: 0 }; ls.forEach(l => cont[statusLinha(t.id, l)[0]]++);
+  const passadas = cont.dada + cont.ajustada + cont.nao, pct = passadas ? Math.round((cont.dada + cont.ajustada) / passadas * 100) : null;
+  const side = '<h2 class="pill az full" style="align-self:flex-start">Alinhamento do mês</h2><div class="jan full"><div class="corpo"><div style="font-size:30px;font-weight:900;line-height:1">' + (pct == null ? '–' : pct + '%') + '</div><div class="nota-ex">das aulas que já passaram foram dadas e registradas no diário</div>' +
+    [['dada', 'Dadas como planejado'], ['ajustada', 'Dadas com ajuste'], ['nao', 'Sem registro no diário'], ['prev', 'Ainda vão acontecer']].map(([k, r]) => '<div class="barh"><span class="st st-' + k + '" style="min-width:34px;text-align:center">' + cont[k] + '</span><span>' + r + '</span></div>').join('') + '</div></div>' +
+    '<div class="topo full"><button class="btn" data-act="pmCopiar">Copiar planejamento</button><button class="btn" data-act="pmWord">Baixar em Word</button></div>' +
+    '<div class="post full">O alinhamento compara cada data do planejamento com o "conteúdo realizado" do diário. Use "Marcar ajuste" quando a aula foi dada, mas diferente do previsto.</div>';
   return { main, side };
+}
+function modalPM(l) {
+  const t = turma(S.ui.pTurma);
+  abrir((l ? 'Editar' : 'Nova') + ' aula no planejamento · ' + esc(t.nome), '<form class="fm" data-form="pm"><input type="hidden" name="id" value="' + (l ? l.id : '') + '"><label>Data<input name="data" type="date" required value="' + esc(l ? l.data : (S.ui.pMes || hoje().slice(0, 7)) + '-01') + '"></label>' +
+    PM_CAMPOS.map(([k, r]) => '<label>' + r + '<textarea name="' + k + '" rows="' + (k === 'habilidades' ? 1 : 2) + '">' + esc(l ? l[k] : '') + '</textarea></label>').join('') +
+    '<div class="acoes">' + (l ? '<button type="button" class="btn per" data-act="pmDel" data-id="' + l.id + '" style="margin-right:auto">Excluir</button>' : '') + '<button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar</button></div></form>');
+}
+function textoPM(t, mes) {
+  const [y, m] = mes.split('-').map(Number), L = ['PLANEJAMENTO MENSAL — ' + MESES[m - 1].toUpperCase() + ' ' + y, 'Matemática · ' + t.nome + ' · ' + S.perfil.titulo + ' ' + S.perfil.nome, ''];
+  linhasMes(t.id, mes).forEach(l => { L.push('Data: ' + br(l.data)); PM_CAMPOS.forEach(([k, r]) => L.push(r + ': ' + (l[k] || '—'))); L.push(''); });
+  return L.join('\n');
+}
+function baixarWord(nome, titulo, linhasHtml) {
+  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(titulo) + '</title><style>body{font-family:Calibri,Arial;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:4px;vertical-align:top}th{background:#24357F;color:#fff}h1{font-size:16pt;color:#24357F}</style></head><body>' + linhasHtml + '</body></html>';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' })); a.download = nome.replace(/[^\w\s.\-]/g, '') + '.doc'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 /* Calendário */
@@ -661,10 +751,12 @@ function vCal() {
   const aH = aulasDoDia(hj), prox = [];
   for (let i = 0; i < 120 && prox.length < 6; i++) { const d = new Date(); d.setDate(d.getDate() + i); const iso = isoDe(d); eventosDe(iso).forEach(e => prox.length < 6 && prox.push([iso, e])); }
   const side = '<div style="display:flex;flex-direction:column;gap:10px"><h2 class="pill az" style="align-self:flex-start">Hoje · ' + DIAS[new Date().getDay()] + ', ' + br(hj).slice(0, 5) + '</h2><div class="jan">' +
-    (aH.length && !ehFeriado(hj) ? grupos(hj).map(x => '<button class="linkb" data-act="abrirAula" data-t="' + x.t.id + '" data-a="' + x.a + '" data-d="' + hj + '"><span style="width:52px;color:var(--cz)">' + aulaHora(x.a) + '</span><i style="width:10px;height:10px;border-radius:50%;background:' + corTurma(x.t) + '"></i><span style="flex:1">' + esc(x.t.nome) + (x.a2 > x.a ? ' · aula dupla' : '') + '</span><span style="font-size:12px;color:var(--az)">Abrir diário ›</span></button>').join('') : '<div class="vazio">Sem aulas hoje.</div>') + '</div></div>' +
+    (aH.length && !ehFeriado(hj) ? grupos(hj).map(x => '<button class="linkb" data-act="abrirAula" data-t="' + x.t.id + '" data-a="' + x.a + '" data-d="' + hj + '"><span style="width:52px;color:var(--cz)">' + aulaHora(x.a) + '</span><i style="width:10px;height:10px;border-radius:50%;background:' + corTurma(x.t) + '"></i><span style="flex:1">' + esc(x.t.nome) + (x.a2 > x.a ? ' · aula dupla' : '') + (chamadaPendente(x.t.id, hj, x.a) ? ' <span class="st st-nao">sem chamada</span>' : '') + '</span><span style="font-size:12px;color:var(--az)">Abrir diário ›</span></button>').join('') : '<div class="vazio">Sem aulas hoje.</div>') + '</div></div>' +
     '<div style="display:flex;flex-direction:column;gap:10px"><h2 class="pill" style="align-self:flex-start;font-size:16px">Próximos eventos</h2>' + (prox.length ? prox.map(([iso, e]) => '<div class="jan" style="border-width:2px;border-color:var(--ln);display:flex;gap:10px;align-items:center;padding:8px 10px;font-size:13px"><span class="ev t-' + e.tipo + '" style="font-size:12px">' + br(iso).slice(0, 5) + '</span><b>' + esc(e.titulo) + '</b></div>').join('') : '<div class="nota-ex">Nada nos próximos meses.</div>') + '</div>';
+  const anivs = []; for (let dd = 1; dd <= dim; dd++) aniversDe(y + '-' + pad(m) + '-' + pad(dd)).forEach(e => anivs.push([dd, e]));
+  const sideAniv = '<div style="display:flex;flex-direction:column;gap:8px"><h2 class="pill" style="align-self:flex-start;font-size:16px;background:#FBE0EC;color:#8A1A4B">Aniversariantes de ' + MESES[m - 1].toLowerCase() + '</h2>' + (anivs.length ? anivs.map(([dd, e]) => '<button class="linkb" style="border:2px solid var(--ln);border-radius:12px" data-act="ficha" data-t="' + e.turma.id + '" data-a="' + e.aluno.id + '">' + avatar(e.aluno, 30) + '<span style="flex:1">' + esc(e.aluno.nome) + ' · ' + esc(e.turma.nome) + '</span><b>' + pad(dd) + '/' + pad(m) + '</b></button>').join('') : '<div class="nota-ex">Ninguém faz aniversário neste mês, ou as datas de nascimento ainda não foram preenchidas nas fichas.</div>') + '</div>';
   const edge = MESES.map((mm, i) => '<button data-act="mesIr" data-v="' + y + '-' + pad(i + 1) + '" aria-current="' + (i + 1 === m) + '" aria-label="' + mm + '">' + mm.slice(0, 3).toUpperCase() + '</button>').join('');
-  return { main, side, edge, edgeCls: 'meses' };
+  return { main, side: side + sideAniv, edge, edgeCls: 'meses' };
 }
 
 
@@ -705,7 +797,7 @@ function vFicha() {
     '<div class="jan"><div class="barra">' + DOTS + '<b>Sobre o aluno</b></div><div class="corpo"><span class="campo">GOSTOS E INTERESSES</span><div>' + (esc(a.gostos) || '<span style="color:var(--cz)">Não preenchido</span>') + '</div><span class="campo">O QUE AJUDA A APRENDER</span><div>' + (esc(a.ajuda) || '<span style="color:var(--cz)">Não preenchido</span>') + '</div></div></div>' +
     (a.pei || a.adeq ? '<div class="jan"><div class="barra">' + DOTS + '<b>Inclusão · PEI</b></div><div class="corpo">' + [1, 2, 3].map(i => (a.adeq || {})['t' + i] ? '<span class="campo">ADEQUAÇÕES · ' + i + 'º TRIMESTRE</span><div>' + esc(a.adeq['t' + i]) + '</div>' : '').join('') + (Object.values(a.adeq || {}).some(Boolean) ? '' : '<div style="color:var(--cz)">Sem adequações registradas.</div>') + '</div></div>' : '') +
     '<div class="jan"><div class="barra">' + DOTS + '<b>Elogios e ocorrências</b></div><div class="corpo">' + (D.regs.length ? D.regs.slice(0, 6).map(r => '<div><b style="color:' + (r.tipo === 'elogio' ? 'var(--v)">★ ' : 'var(--r)">● ') + br(r.d).slice(0, 5) + '</b> ' + esc(r.texto) + '</div>').join('') : '<div style="color:var(--cz)">Nada registrado no diário.</div>') + '</div></div>' +
-    '<div class="topo"><button class="btn az" data-act="relatorio">Gerar relatório do aluno</button><button class="btn" data-act="fichaBoletim">Ver boletim</button></div>';
+    '<div class="topo"><button class="btn az" data-act="relatorio">Gerar relatório do aluno</button><button class="btn" data-act="msgFamilia">Mensagem para a família</button><button class="btn" data-act="fichaBoletim">Ver boletim</button></div>';
   return { main, side };
 }
 function textoRelatorio(t, a) {
@@ -742,6 +834,86 @@ function modalCarometro() {
 }
 function telaLogin(msg = '', ok = false) {
   $('#loginFoto').src = S.perfil.foto || AVATAR; $('#login').hidden = false; const m = $('#loginMsg'); m.textContent = msg; m.className = 'msg' + (ok ? ' ok' : '');
+}
+
+
+/* Relatório da turma */
+function dadosTurma(t, bim) {
+  const R = S.regra, ano = bim === 'B';
+  const al = t.alunos.map((a, i) => { const c = ano ? null : calcBim(t, bim, a.id), an = calcAno(t, a.id), D = dadosAluno(t, a); return { a, n: i + 1, c, an, D }; });
+  return { R, ano, al };
+}
+function textoRelTurma(t, bim) {
+  const { R, ano, al } = dadosTurma(t, bim), L = [];
+  L.push('RELATÓRIO DA TURMA — ' + t.nome + ' · Matemática · ' + (ano ? 'ano letivo' : bim + 'º bimestre'), S.perfil.titulo + ' ' + S.perfil.nome + ' · ' + br(hoje()), '');
+  const com = al.filter(x => ano ? x.an.b.some(b => b.lanc) : x.c.lanc);
+  const tot = com.map(x => ano ? x.an.ano : x.c.total), media = tot.length ? tot.reduce((s, v) => s + v, 0) / tot.length : null;
+  L.push('1. Visão geral');
+  L.push(t.alunos.length + ' alunos' + (t.alunos.filter(a => a.pei).length ? ' (' + t.alunos.filter(a => a.pei).length + ' com PEI)' : '') + '. ' + (media != null ? 'Média da turma: ' + num(media) + (ano ? ' pontos no ano.' : ' de 100 (meta ' + R.media + ').') : 'Ainda não há notas lançadas.'));
+  if (!ano) { const cnt = s2 => al.filter(x => x.c.sit === s2).length; L.push('Situação: ' + cnt('Passou') + ' já passaram, ' + cnt('Em risco') + ' em risco e ' + cnt('Abaixo') + ' abaixo da média.'); }
+  else { const cnt = s2 => al.filter(x => x.an.sit === s2).length; L.push('Situação no ano: ' + (cnt('Aprovado') + cnt('Aprovado na rec. final')) + ' aprovados, ' + cnt('Rec. final') + ' em recuperação final, ' + cnt('Reprovado') + ' reprovados, ' + cnt('Em andamento') + ' em andamento.'); }
+  const tks = ano ? S.tarefas.filter(k => k.turmaId === t.id) : tarefasDe(t.id, bim);
+  L.push('', '2. Desempenho por atividade');
+  tks.filter(k => k.tipo !== 'extra').forEach(k => { const vs = t.alunos.map(a => nota(k, a.id)).filter(v => v != null); const ent = vs.filter(v => v > 0).length; L.push('• ' + k.nome + ' (' + (k.tipo === 'prova' ? 'prova' : 'portfólio') + ', vale ' + num(k.valor) + '): média ' + (vs.length ? num(vs.reduce((s, v) => s + v, 0) / vs.length) : '—') + ', entregue por ' + ent + ' de ' + t.alunos.length + '.'); });
+  if (!tks.length) L.push('Nenhuma atividade lançada.');
+  const risco = ano ? al.filter(x => ['Rec. final', 'Reprovado'].includes(x.an.sit) || (x.an.precisa1 && x.an.r.s1 == null) || (x.an.precisa2 && x.an.r.s2 == null)) : al.filter(x => ['Em risco', 'Abaixo'].includes(x.c.sit));
+  L.push('', '3. Alunos que precisam de atenção');
+  L.push(risco.length ? risco.map(x => '• ' + x.a.nome + ': ' + (ano ? x.an.sit + ' (ano: ' + num(x.an.ano) + ')' : num(x.c.total) + ' pontos, ' + x.c.sit.toLowerCase() + (x.c.falta ? ', faltam ' + num(x.c.falta) : ''))).join('\n') : 'Nenhum aluno abaixo da média até agora.');
+  const naoEnt = al.filter(x => x.D.naoEnt.length).map(x => '• ' + x.a.nome + ': ' + x.D.naoEnt.map(k => k.nome).join(', '));
+  L.push('', '4. Trabalhos do portfólio não entregues', naoEnt.length ? naoEnt.join('\n') : 'Todos entregaram os trabalhos lançados.');
+  const faltas = al.filter(x => x.D.faltas).sort((a, b) => b.D.faltas - a.D.faltas).slice(0, 8);
+  L.push('', '5. Frequência', faltas.length ? faltas.map(x => '• ' + x.a.nome + ': ' + x.D.faltas + ' falta(s) em ' + x.D.aulas + ' aulas').join('\n') : 'Sem faltas registradas no diário.');
+  const elog = al.filter(x => x.D.elogios), oc = al.filter(x => x.D.ocorr);
+  L.push('', '6. Comportamento e participação', 'Elogios: ' + (elog.length ? elog.map(x => x.a.nome + ' (' + x.D.elogios + ')').join(', ') : 'nenhum registrado') + '.', 'Ocorrências: ' + (oc.length ? oc.map(x => x.a.nome + ' (' + x.D.ocorr + ')').join(', ') : 'nenhuma registrada') + '.');
+  L.push('', '7. Ações propostas', '[Complete com as ações do professor]');
+  return L.join('\n');
+}
+/* Mensagem para a família */
+function textoFamilia(t, a, tipo) {
+  const D = dadosAluno(t, a), nome = a.nome.split(' ')[0], ass = (S.perfil.titulo || 'Prof.') + ' ' + S.perfil.nome.split(' ')[0] + ' – Matemática – SESI Gama';
+  const bimAtual = [4, 3, 2, 1].find(b => D.an.b[b - 1].lanc) || 1, b = D.an.b[bimAtual - 1];
+  const ab = 'Olá! Tudo bem? Aqui é o ' + ass.split(' – ')[0] + ', professor de Matemática do(a) ' + nome + ' (' + t.nome + ').';
+  const fim = 'Fico à disposição para conversar.\n' + ass;
+  if (tipo === 'desempenho') return ab + '\n\nGostaria de compartilhar como ' + nome + ' está em Matemática no ' + bimAtual + 'º bimestre: até agora, ' + num(b.total) + ' pontos de 100 (a média da escola é ' + S.regra.media + ').' + (b.sit === 'Passou' ? ' Parabéns pelo empenho!' : b.sit === 'Em risco' ? ' Ainda dá para alcançar a média com as próximas atividades, e conto com o apoio de vocês em casa.' : ' Precisamos somar esforços para recuperar a nota, e conto com a parceria de vocês.') + '\n\n' + fim;
+  if (tipo === 'trabalhos') return ab + '\n\n' + (D.naoEnt.length ? 'Notei que ' + nome + ' ainda não entregou ' + (D.naoEnt.length === 1 ? 'o trabalho ' : 'os trabalhos ') + D.naoEnt.map(k => '"' + k.nome + '"').join(', ') + '. Esses trabalhos fazem parte do portfólio e contam para a nota do bimestre. Peço que acompanhem em casa.' : nome + ' entregou todos os trabalhos do portfólio até agora. Muito bom!') + '\n\n' + fim;
+  if (tipo === 'faltas') return ab + '\n\nGostaria de avisar que ' + nome + ' tem ' + D.faltas + ' falta(s) registradas nas aulas de Matemática. A presença é importante para acompanhar o conteúdo. Se houver algum motivo, por favor, me avise.\n\n' + fim;
+  if (tipo === 'elogio') { const e = D.regs.find(r => r.tipo === 'elogio'); return ab + '\n\nQueria compartilhar uma notícia boa: ' + (e ? 'em ' + br(e.d) + ', ' + nome + ' ' + e.texto.charAt(0).toLowerCase() + e.texto.slice(1) : nome + ' tem se dedicado nas aulas') + ' Parabéns!\n\n' + fim; }
+  if (tipo === 'ocorrencia') { const e = D.regs.find(r => r.tipo === 'ocorrencia'); return ab + '\n\nGostaria de conversar sobre um fato da aula' + (e ? ' de ' + br(e.d) + ': ' + e.texto : '.') + ' Conto com a parceria de vocês para que ' + nome + ' aproveite bem as aulas.\n\n' + fim; }
+  return ab + '\n\n\n\n' + fim;
+}
+function modalFamilia(tipo) {
+  const { t, a } = fichaAluno();
+  const ops = [['desempenho', 'Desempenho'], ['trabalhos', 'Trabalhos não entregues'], ['faltas', 'Faltas'], ['elogio', 'Elogio'], ['ocorrencia', 'Ocorrência'], ['livre', 'Em branco']];
+  abrir('Mensagem para a família · ' + esc(a.nome), '<div class="fm"><div class="topo">' + ops.map(([k, r]) => '<button class="chip" data-act="msgFamilia" data-tipo="' + k + '" aria-pressed="' + (k === tipo) + '">' + r + '</button>').join('') + '</div><textarea id="famTxt" rows="10" style="font-size:15px">' + esc(textoFamilia(t, a, tipo)) + '</textarea><div class="nota-ex">Revise antes de enviar. Em assuntos delicados, só fatos e sem julgamentos.</div><div class="acoes"><button class="btn" data-act="copiar" data-src="famTxt">Copiar texto</button><button class="btn az" data-act="whats">Abrir no WhatsApp</button></div></div>');
+}
+/* Busca */
+function buscar(q) {
+  const n = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), qq = n(q.trim()), out = [];
+  if (qq) S.turmas.forEach(t => t.alunos.forEach(a => n(a.nome).includes(qq) && out.push([t, a])));
+  $('#buscaRes').innerHTML = !qq ? '<div class="nota-ex">Digite parte do nome do aluno.</div>' : out.length ? out.slice(0, 30).map(([t, a]) => '<button class="linkb" style="border:2px solid var(--ln);border-radius:12px" data-act="ficha" data-t="' + t.id + '" data-a="' + a.id + '">' + avatar(a, 32) + '<span style="flex:1">' + esc(a.nome) + '</span><span class="sub">' + esc(t.nome) + '</span></button>').join('') : '<div class="nota-ex">Nenhum aluno encontrado.</div>';
+}
+/* Desfazer */
+let undo = null, tUndo = null;
+function guardar(msg) { undo = { d: dadosSync(), msg }; }
+function avisarDesfazer() { if (!undo) return; $('#desfazerTxt').textContent = undo.msg; $('#desfazer').hidden = false; clearTimeout(tUndo); tUndo = setTimeout(() => { $('#desfazer').hidden = true; }, 9000); }
+/* Backups na nuvem */
+async function backupSeNecessario(forcar) {
+  if (!sb || !sessao) return;
+  const semana = 7 * 24 * 3600e3, ult = S._meta.backupEm ? new Date(S._meta.backupEm).getTime() : 0;
+  if (!forcar && Date.now() - ult < semana) return;
+  const { error } = await sb.from('app_backup').insert({ user_id: sessao.user.id, dados: JSON.parse(dadosSync()) });
+  if (error) { console.warn(error); if (forcar) toast('Não consegui fazer a cópia: ' + error.message); return; }
+  S._meta.backupEm = new Date().toISOString(); gravarLocal();
+  const { data } = await sb.from('app_backup').select('id').eq('user_id', sessao.user.id).order('criado_em', { ascending: false });
+  const velhos = (data || []).slice(8).map(x => x.id); if (velhos.length) await sb.from('app_backup').delete().in('id', velhos);
+  if (forcar) toast('Cópia de segurança feita na nuvem');
+}
+async function listarBackups() {
+  const el = $('#bkLista'); if (!el) return;
+  if (!sb || !sessao) { el.innerHTML = '<div class="nota-ex">Entre na sua conta para ver as cópias na nuvem.</div>'; return; }
+  const { data, error } = await sb.from('app_backup').select('id, criado_em').eq('user_id', sessao.user.id).order('criado_em', { ascending: false });
+  if (error) { el.innerHTML = '<div class="nota-ex">Não consegui listar as cópias.</div>'; return; }
+  el.innerHTML = data.length ? data.map(b => { const d = new Date(b.criado_em); return '<div class="barh"><span style="flex:1">' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' às ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</span><button type="button" class="btn peq" data-act="bkRestaurar" data-id="' + b.id + '">Restaurar</button></div>'; }).join('') : '<div class="nota-ex">Nenhuma cópia ainda. A primeira é feita automaticamente.</div>';
 }
 
 /* ---------- modais ---------- */
@@ -803,7 +975,7 @@ function modalResumo() {
     const dp = ehDupla(t.id, d, a);
     const falt = r ? r.faltas.map(id => (t.alunos.find(x => x.id === id) || {}).nome).filter(Boolean) : [];
     const P = r ? r.plano || {} : {};
-    const linhas = [t.nome + (t.codigo ? ' (' + t.codigo + ')' : '') + ' · ' + rotAula(a, dp) + ' · ' + aulaHora(a) + (dp ? ' (aula dupla)' : ''), r ? 'Faltas (' + falt.length + '): ' + (falt.join(', ') || 'nenhuma') : 'Chamada ainda não feita', 'Objeto de conhecimento: ' + (P.objeto || '—') + (P.habilidades ? ' · ' + P.habilidades : ''), 'Tarefa de casa: ' + (P.casa || '—')];
+    const linhas = [t.nome + (t.codigo ? ' (' + t.codigo + ')' : '') + ' · ' + rotAula(a, dp) + ' · ' + aulaHora(a) + (dp ? ' (aula dupla)' : ''), r && r.chamada ? 'Faltas (' + falt.length + '): ' + (falt.join(', ') || 'nenhuma') : 'Chamada ainda não feita', 'Tipo de aula: ' + (P.tipo || 'Teórica') + (P.reposicao ? ' · reposição' : '') + (P.substituto ? ' · substituto: ' + (P.subNome || '—') : ''), 'Conteúdo previsto: ' + (P.previsto || '—'), 'Conteúdo realizado: ' + (P.realizado || '—'), 'Lição de casa: ' + (P.casa || '—')];
     txt.push(linhas.join('\n'));
     blocos.push('<div class="jan" style="border-width:2px"><div class="corpo" style="font-size:13.5px">' + linhas.map((l, i) => i ? '<div>' + esc(l) + '</div>' : '<b>' + esc(l) + '</b>').join('') + '</div></div>');
   });
@@ -824,7 +996,8 @@ function modalConfig() {
     '<h4>Regra de notas da escola</h4><div class="lin2">' + n('port', 'Portfólio vale') + n('prova', 'Prova vale') + n('media', 'Média do bimestre') + n('semMin', 'Mínimo do semestre') + n('recSemAprova', 'Rec. semestral aprova com') + n('anoMin', 'Mínimo do ano') + n('recFinalAprova', 'Rec. final aprova com') + '</div>' +
     '<div class="acoes"><button class="btn az">Salvar configurações</button></div>' +
     '<h4>Conta e sincronização</h4><div class="acoes" style="justify-content:flex-start;align-items:center">' + (sessao ? '<span class="nota-ex">Conectado como <b>' + esc(sessao.user.email) + '</b></span><button type="button" class="btn per peq" data-act="sair">Sair</button>' : (sb ? '<span class="nota-ex">Usando só neste aparelho.</span><button type="button" class="btn az peq" data-act="entrar">Entrar / criar conta</button>' : '<span class="nota-ex">Sincronização indisponível aqui (sem acesso ao Supabase).</span>')) + '</div>' +
-    '<h4>Cópia de segurança</h4><div class="nota-ex">Copie o backup de vez em quando e guarde (por exemplo, num e-mail para você).</div>' +
+    '<h4>Cópias de segurança na nuvem</h4><div class="nota-ex">O app guarda uma cópia por semana na nuvem e mantém as 8 mais recentes.</div><div id="bkLista"><div class="nota-ex">Carregando…</div></div>' + (sessao ? '<div class="acoes" style="justify-content:flex-start"><button type="button" class="btn peq" data-act="backupAgora">Fazer cópia agora</button></div>' : '') +
+    '<h4>Cópia de segurança manual</h4><div class="nota-ex">Copie o backup de vez em quando e guarde (por exemplo, num e-mail para você).</div>' +
     '<div class="acoes" style="justify-content:flex-start"><button type="button" class="btn" data-act="backup">Copiar backup</button><button type="button" class="btn" data-act="excel">Copiar notas p/ Excel</button><button type="button" class="btn" data-act="restaurar">Restaurar backup</button></div>' +
     '<textarea id="bkTxt" rows="3" placeholder="O backup aparece aqui. Para restaurar, cole o texto e toque em Restaurar backup." style="font-size:12px"></textarea>' +
     '<h4>Apagar</h4><div class="acoes" style="justify-content:flex-start">' + (S.exemplo ? '<button type="button" class="btn per" data-act="apagarEx">Apagar dados de exemplo</button>' : '') + '<button type="button" class="btn per" data-act="apagarTudo">Apagar tudo</button></div></form>');
@@ -832,6 +1005,34 @@ function modalConfig() {
 
 /* ---------- ações ---------- */
 const ACT = {
+  trazerMensal: () => { const l = linhaMensal(S.ui.dTurma, S.ui.dData); if (!l) return; reg(true).plano.previsto = [l.objeto, l.habilidades && '(' + l.habilidades + ')'].filter(Boolean).join(' ') || l.objetivo || ''; salvar(); toast('Trazido do planejamento mensal'); },
+  copiarPrev: () => { const r = reg(true); r.plano.realizado = r.plano.previsto || ''; salvar(); },
+  pmTurma: d => { S.ui.pTurma = d.id; salvar(); },
+  pmMes: d => { const [y, m] = (S.ui.pMes || hoje().slice(0, 7)).split('-').map(Number), n = new Date(y, m - 1 + +d.v, 1); S.ui.pMes = n.getFullYear() + '-' + pad(n.getMonth() + 1); salvar(); },
+  pmNova: () => modalPM(null),
+  pmEditar: d => modalPM(linhasMes(S.ui.pTurma, S.ui.pMes || hoje().slice(0, 7)).find(l => l.id === d.id)),
+  pmDel: d => { const mes = S.ui.pMes || hoje().slice(0, 7), arr = S.planMensal[S.ui.pTurma][mes]; guardar('Aula removida do planejamento'); S.planMensal[S.ui.pTurma][mes] = arr.filter(l => l.id !== d.id); fechar(); salvar(); avisarDesfazer(); },
+  pmAjuste: d => { const l = linhasMes(S.ui.pTurma, S.ui.pMes || hoje().slice(0, 7)).find(x => x.id === d.id); const orig = S.planMensal[S.ui.pTurma][S.ui.pMes || hoje().slice(0, 7)].find(x => x.id === l.id); orig.ajuste = !orig.ajuste; salvar(); },
+  pmGerar: () => {
+    const t = turma(S.ui.pTurma), mes = S.ui.pMes || hoje().slice(0, 7), [y, m] = mes.split('-').map(Number), dim = new Date(y, m, 0).getDate();
+    S.planMensal[t.id] = S.planMensal[t.id] || {}; const arr = S.planMensal[t.id][mes] = S.planMensal[t.id][mes] || []; let n = 0;
+    for (let dd = 1; dd <= dim; dd++) { const iso = mes + '-' + pad(dd); if (ehFeriado(iso) || arr.some(l => l.data === iso)) continue; if (grupos(iso).some(g => g.t.id === t.id)) { arr.push({ id: uid(), data: iso }); n++; } }
+    salvar(); toast(n ? n + ' datas de aula criadas' : 'Nenhuma data nova: confira a grade horária desta turma');
+  },
+  pmCopiar: async () => { const t = turma(S.ui.pTurma), txt = textoPM(t, S.ui.pMes || hoje().slice(0, 7)); try { await navigator.clipboard.writeText(txt); toast('Planejamento copiado'); } catch (e) { abrir('Planejamento', '<div class="fm"><textarea rows="14">' + esc(txt) + '</textarea></div>'); } },
+  pmWord: () => { const t = turma(S.ui.pTurma), mes = S.ui.pMes || hoje().slice(0, 7), [y, m] = mes.split('-').map(Number);
+    baixarWord('Planejamento ' + t.nome + ' ' + MESES[m - 1] + ' ' + y, 'Planejamento', '<h1>Planejamento mensal — ' + MESES[m - 1] + ' ' + y + '</h1><p>Matemática · ' + esc(t.nome) + ' · ' + esc(S.perfil.titulo + ' ' + S.perfil.nome) + '</p><table><tr><th>Data</th>' + PM_CAMPOS.map(([, r]) => '<th>' + r + '</th>').join('') + '</tr>' + linhasMes(t.id, mes).map(l => '<tr><td>' + br(l.data) + '</td>' + PM_CAMPOS.map(([k]) => '<td>' + esc(l[k] || '') + '</td>').join('') + '</tr>').join('') + '</table>'); },
+  relTurma: () => { const t = turmaAtual(); abrir('Relatório da turma · ' + esc(t.nome), '<div class="fm"><div class="nota-ex">Montado com os dados do app (' + (S.ui.bim === 'B' ? 'ano letivo' : S.ui.bim + 'º bimestre') + '). Revise e complete as ações propostas.</div><textarea id="relTurmaTxt" rows="18" style="font-size:14px">' + esc(textoRelTurma(t, S.ui.bim)) + '</textarea><div class="acoes"><button class="btn" data-act="copiar" data-src="relTurmaTxt">Copiar texto</button><button class="btn az" data-act="relTurmaWord">Baixar em Word</button></div></div>'); },
+  relTurmaWord: () => { const t = turmaAtual(), txt = $('#relTurmaTxt').value; baixarWord('Relatorio ' + t.nome + ' ' + (S.ui.bim === 'B' ? 'ano' : S.ui.bim + 'bim'), 'Relatório da turma', txt.split('\n').map((l, i) => i === 0 ? '<h1>' + esc(l) + '</h1>' : /^\d\. /.test(l) ? '<h2 style="font-size:13pt;color:#24357F">' + esc(l) + '</h2>' : '<p style="margin:2px 0">' + esc(l) + '</p>').join('')); },
+  msgFamilia: d => modalFamilia(d.tipo || 'desempenho'),
+  whats: () => { window.open('https://wa.me/?text=' + encodeURIComponent($('#famTxt').value), '_blank'); },
+  busca: () => { abrir('Buscar aluno', '<div class="fm"><input id="buscaIn" type="search" placeholder="Nome do aluno" autocomplete="off"><div id="buscaRes" style="display:flex;flex-direction:column;gap:6px"></div></div>'); buscar(''); },
+  desfazer: () => { if (!undo) return; const ui = S.ui, meta = S._meta; S = JSON.parse(undo.d); S.ui = ui; S._meta = meta; undo = null; $('#desfazer').hidden = true; migrar(); salvar(); toast('Desfeito'); },
+  backupAgora: () => backupSeNecessario(true).then(listarBackups),
+  bkRestaurar: d => confirma('Trocar todos os dados pela cópia escolhida? Os dados atuais ficam guardados para você desfazer.', async () => {
+    const { data, error } = await sb.from('app_backup').select('dados').eq('id', d.id).single(); if (error) return toast('Não consegui abrir a cópia');
+    guardar('Cópia restaurada'); const ui = S.ui, meta = S._meta; S = data.dados; S.ui = ui; S._meta = meta; migrar(); salvar(); avisarDesfazer();
+  }, 'Restaurar'),
   calModo: d => { S.ui.calModo = d.v; salvar(); },
   gradeCel: d => modalGradeCel(d.k),
   gradeHoras: () => modalGradeHoras(),
@@ -861,25 +1062,25 @@ const ACT = {
     telaLogin(error ? 'Não deu certo: ' + error.message : 'Enviamos um link para trocar a senha no seu e-mail.', !error);
   },
   aba: d => { S.ui.tab = d.v; salvar(); },
-  config: () => modalConfig(),
+  config: () => { modalConfig(); listarBackups(); },
   fechar: () => fechar(),
   turmaNova: () => modalTurma(null),
   turmaEditar: d => modalTurma(turma(d.id)),
   turmaSel: d => { S.ui.turmaId = d.id; salvar(); },
   irNotas: d => { S.ui.turmaId = d.id; S.ui.tab = 'notas'; salvar(); },
-  turmaDel: () => { const t = turmaAtual(); confirma('Excluir a turma <b>' + esc(t.nome) + '</b>, com todos os alunos, tarefas, notas e registros? Não dá para desfazer.', () => { S.turmas = S.turmas.filter(x => x !== t); Object.keys(S.grade.cel).forEach(k => S.grade.cel[k].turma === t.id && delete S.grade.cel[k]); S.tarefas = S.tarefas.filter(k => k.turmaId !== t.id); Object.keys(S.aulas).forEach(k => k.startsWith(t.id + '|') && delete S.aulas[k]); delete S.recs[t.id]; S.ui.turmaId = null; salvar(); toast('Turma excluída'); }); },
+  turmaDel: () => { const t = turmaAtual(); confirma('Excluir a turma <b>' + esc(t.nome) + '</b>, com todos os alunos, tarefas, notas e registros?', () => { guardar('Turma excluída'); S.turmas = S.turmas.filter(x => x !== t); Object.keys(S.grade.cel).forEach(k => S.grade.cel[k].turma === t.id && delete S.grade.cel[k]); S.tarefas = S.tarefas.filter(k => k.turmaId !== t.id); Object.keys(S.aulas).forEach(k => k.startsWith(t.id + '|') && delete S.aulas[k]); delete S.recs[t.id]; S.ui.turmaId = null; salvar(); avisarDesfazer(); }); },
   alunoNovo: () => abrir('Novo aluno', '<form class="fm" data-form="aluno"><label>Nome do aluno<input name="nome" required></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Adicionar</button></div></form>'),
   alunoRen: d => { const a = turmaAtual().alunos.find(x => x.id === d.id); abrir('Renomear aluno', '<form class="fm" data-form="aluno"><input type="hidden" name="id" value="' + a.id + '"><label>Nome do aluno<input name="nome" required value="' + esc(a.nome) + '"></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar</button></div></form>'); },
   colar: () => abrir('Colar lista de alunos', '<form class="fm" data-form="colar"><label>Um nome por linha (números e marcadores no começo são ignorados)<textarea name="lista" rows="10" required></textarea></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Adicionar alunos</button></div></form>'),
   ordenar: () => { const t = turmaAtual(); t.alunos.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')); salvar(); toast('Lista em ordem alfabética'); },
   pei: d => { const a = turmaAtual().alunos.find(x => x.id === d.id); a.pei = !a.pei; salvar(); },
-  alunoDel: d => { const t = turmaAtual(), a = t.alunos.find(x => x.id === d.id); confirma('Excluir <b>' + esc(a.nome) + '</b> da turma ' + esc(t.nome) + '? As notas dele também somem.', () => { t.alunos = t.alunos.filter(x => x !== a); salvar(); toast('Aluno excluído'); }); },
+  alunoDel: d => { const t = turmaAtual(), a = t.alunos.find(x => x.id === d.id); confirma('Excluir <b>' + esc(a.nome) + '</b> da turma ' + esc(t.nome) + '? As notas dele também somem.', () => { guardar('Aluno excluído'); t.alunos = t.alunos.filter(x => x !== a); salvar(); avisarDesfazer(); }); },
   turmaSelN: d => { S.ui.turmaId = d.id; salvar(); },
   bim: d => { S.ui.bim = d.v === 'B' ? 'B' : +d.v; salvar(); },
   modo: d => { S.ui.modo = d.v; salvar(); },
   tarefaNova: d => modalTarefa(null, d.tipo),
   tarefaEd: d => modalTarefa(S.tarefas.find(x => x.id === d.id)),
-  tarefaDel: d => { const k = S.tarefas.find(x => x.id === d.id); confirma('Excluir a tarefa <b>' + esc(k.nome) + '</b> e todas as notas dela?', () => { S.tarefas = S.tarefas.filter(x => x !== k); delete S.notas[k.id]; salvar(); toast('Tarefa excluída'); }); },
+  tarefaDel: d => { const k = S.tarefas.find(x => x.id === d.id); confirma('Excluir a tarefa <b>' + esc(k.nome) + '</b> e todas as notas dela?', () => { guardar('Tarefa excluída'); S.tarefas = S.tarefas.filter(x => x !== k); delete S.notas[k.id]; salvar(); avisarDesfazer(); }); },
   cel: d => {
     if (S.ui.modo === 'digitar') return kpCel(d.t, d.a);
     const k = S.tarefas.find(x => x.id === d.t), v = nota(k, d.a);
@@ -891,15 +1092,15 @@ const ACT = {
   kpSet: d => kpSalvar(d.v === 'null' ? null : d.v === 'max' ? KP.max : +d.v, false),
   kpOk: d => kpSalvar(KP.s === '' ? null : parseFloat(KP.s.replace(',', '.')), !!d.prox),
   dAula: d => { S.ui.dTurma = d.t; S.ui.dAula = +d.a; salvar(); },
-  falta: d => { const r = reg(true); r.faltas = r.faltas.includes(d.id) ? r.faltas.filter(x => x !== d.id) : r.faltas.concat(d.id); salvar(); },
-  todos: () => { reg(true).faltas = []; salvar(); toast('Todos presentes'); },
+  falta: d => { const r = reg(true); r.chamada = true; r.faltas = r.faltas.includes(d.id) ? r.faltas.filter(x => x !== d.id) : r.faltas.concat(d.id); salvar(); },
+  todos: () => { const r = reg(true); r.chamada = true; r.faltas = []; salvar(); toast('Todos presentes'); },
   regNovo: d => { const t = turma(S.ui.dTurma); if (!t.alunos.length) return toast('A turma não tem alunos'); abrir(d.tipo === 'elogios' ? '★ Novo elogio' : 'Nova ocorrência', '<form class="fm" data-form="registro"><input type="hidden" name="tipo" value="' + d.tipo + '"><label>Aluno<select name="aluno">' + t.alunos.map(a => '<option value="' + a.id + '">' + esc(a.nome) + '</option>').join('') + '</select></label><label>' + (d.tipo === 'elogios' ? 'O que ele fez de bom' : 'O que aconteceu (fatos, sem rótulos)') + '<textarea name="texto" rows="3" required></textarea></label><div class="acoes"><button type="button" class="btn" data-act="fechar">Cancelar</button><button class="btn az">Salvar</button></div></form>', d.tipo === 'elogios' ? 'verde' : 'verm'); },
-  regDel: d => { const r = reg(true); r[d.tipo].splice(+d.i, 1); salvar(); },
+  regDel: d => { guardar(d.tipo === 'elogios' ? 'Elogio apagado' : 'Ocorrência apagada'); const r = reg(true); r[d.tipo].splice(+d.i, 1); salvar(); avisarDesfazer(); },
   copiarPlano: () => {
     const k0 = regKey(), [tid, data, au] = k0.split('|');
     const ant = Object.keys(S.aulas).filter(k => { const [t2, d2, a2] = k.split('|'); return t2 === tid && (d2 < data || (d2 === data && +a2 < +au)) && S.aulas[k].plano && Object.values(S.aulas[k].plano).some(Boolean); }).sort((x, y) => { const [, dx, ax] = x.split('|'), [, dy, ay] = y.split('|'); return dx.localeCompare(dy) || ax - ay; }).pop();
     if (!ant) return toast('Nenhum plano anterior desta turma');
-    reg(true).plano = { ...S.aulas[ant].plano }; salvar(); toast('Plano copiado de ' + br(ant.split('|')[1]));
+    const pa = S.aulas[ant].plano; reg(true).plano = { tipo: pa.tipo, online: pa.online, previsto: pa.previsto, casa: pa.casa }; salvar(); toast('Plano copiado de ' + br(ant.split('|')[1]));
   },
   resumo: () => modalResumo(),
   copiar: async d => { const el = $('#' + d.src); try { await navigator.clipboard.writeText(el.value); toast('Copiado!'); } catch (e) { el.select(); toast('Selecionei o texto: copie com o menu do tablet'); } },
@@ -907,7 +1108,7 @@ const ACT = {
   mesIr: d => { S.ui.mes = d.v; salvar(); },
   mesHoje: () => { S.ui.mes = hoje().slice(0, 7); salvar(); },
   dia: d => modalDia(d.d),
-  evDel: d => { S.eventos = S.eventos.filter(e => e.id !== d.id); salvar(); modalDia($('#caixa input[name=data]').value); },
+  evDel: d => { guardar('Evento apagado'); S.eventos = S.eventos.filter(e => e.id !== d.id); avisarDesfazer(); salvar(); modalDia($('#caixa input[name=data]').value); },
   abrirAula: d => { S.ui.dTurma = d.t; S.ui.dAula = +d.a; S.ui.dData = d.d; S.ui.tab = 'diario'; fechar(); salvar(); },
   backup: async () => { const tx = $('#bkTxt'); tx.value = JSON.stringify(S); try { await navigator.clipboard.writeText(tx.value); toast('Backup copiado!'); } catch (e) { tx.select(); toast('Backup no campo abaixo: copie e guarde'); } },
   excel: async () => {
@@ -919,13 +1120,21 @@ const ACT = {
     try { await navigator.clipboard.writeText(tx.value); toast(t.nome + ' · ' + bim + 'º bim. copiado: cole no Excel'); } catch (e) { tx.select(); toast('Tabela no campo abaixo: copie e cole no Excel'); }
   },
   restaurar: () => { let novo; try { novo = JSON.parse($('#bkTxt').value); } catch (e) { return toast('Cole um backup válido no campo'); } if (!novo || !novo.turmas || !novo.regra) return toast('Esse texto não parece um backup do app'); confirma('Substituir todos os dados deste aparelho pelo backup colado?', () => { const ui = S.ui; S = novo; S.ui = S.ui || ui; S._meta = {}; migrar(); salvar(); toast('Backup restaurado'); }, 'Restaurar'); },
-  apagarEx: () => confirma('Apagar os alunos, tarefas e notas de exemplo? As turmas continuam.', () => {
+  apagarEx: () => confirma('Apagar os alunos, tarefas e notas de exemplo? As turmas continuam.', () => { guardar('Exemplos apagados');
     const exT = S.tarefas.filter(k => k.ex).map(k => k.id); exT.forEach(id => delete S.notas[id]); S.tarefas = S.tarefas.filter(k => !k.ex);
-    S.turmas.forEach(t => t.alunos = t.alunos.filter(a => !a.ex)); S.exemplo = false; salvar(); toast('Exemplos apagados');
+    S.turmas.forEach(t => t.alunos = t.alunos.filter(a => !a.ex)); S.exemplo = false; salvar(); avisarDesfazer();
   }),
   apagarTudo: () => confirma('Apagar <b>todos</b> os dados deste aparelho (turmas, notas, diário e calendário)? Copie o backup antes se precisar.', () => { const p = S.perfil, r = S.regra; S = exemplo(); S.perfil = p; S.regra = r; S.turmas = []; S.tarefas = []; S.notas = {}; S.exemplo = false; S.ui.tab = 'turmas'; salvar(); toast('Tudo apagado'); }, 'Apagar tudo')
 };
 const FORM = {
+  pm: f => {
+    const t = turma(S.ui.pTurma), data = f.get('data'), mes = data.slice(0, 7), id = f.get('id');
+    S.planMensal[t.id] = S.planMensal[t.id] || {};
+    const dados = { data }; PM_CAMPOS.forEach(([k]) => dados[k] = f.get(k).trim());
+    if (id) { Object.keys(S.planMensal[t.id]).forEach(mm => { const i = S.planMensal[t.id][mm].findIndex(l => l.id === id); if (i >= 0) { const velho = S.planMensal[t.id][mm].splice(i, 1)[0]; (S.planMensal[t.id][mes] = S.planMensal[t.id][mes] || []).push({ ...velho, ...dados }); } }); }
+    else (S.planMensal[t.id][mes] = S.planMensal[t.id][mes] || []).push({ id: uid(), ...dados });
+    S.ui.pMes = mes; fechar(); salvar(); toast('Planejamento salvo');
+  },
   gradeTxt: f => { const txt = f.get('txt').trim(); if (!txt) return toast('Escreva a atividade ou escolha uma opção'); S.grade.cel[f.get('k')] = { txt }; derivarHorario(); fechar(); salvar(); },
   gradeHoras: f => {
     const ok = h => /^\d{1,2}:\d{2}$/.test(h);
@@ -994,7 +1203,7 @@ document.addEventListener('change', e => {
   else if (k === 'dAula') S.ui.dAula = +e.target.value;
   salvar();
 });
-document.addEventListener('input', e => { const k = e.target.dataset.plano; if (!k) return; reg(true).plano[k] = e.target.value; salvarDepois(); });
+document.addEventListener('input', e => { if (e.target.id === 'buscaIn') return buscar(e.target.value); const k = e.target.dataset.plano; if (!k) return; const ck = e.target.type === 'checkbox'; reg(true).plano[k] = ck ? e.target.checked : e.target.value; if (ck || e.target.tagName === 'SELECT') salvar(); else salvarDepois(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) fechar(); });
 function reduzir(f, s, fn) {
   const img = new Image(), url = URL.createObjectURL(f);
