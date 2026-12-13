@@ -1,7 +1,7 @@
-# App do Professor 2027
+# Caderneta
 
-Aplicativo web do Prof. Régis Andersen (Matemática · SESI Gama) para organizar turmas, notas por bimestre, diário da aula e calendário.
-Feito para o tablet Samsung Galaxy Tab S10 Lite, deitado ou em pé.
+A caderneta digital do professor: aplicativo web do Prof. Régis Andersen (Matemática · SESI Gama) para organizar turmas, notas por bimestre, diário da aula e calendário.
+Feito para o tablet Samsung Galaxy Tab S10 FE+, deitado ou em pé.
 
 ## Versões
 
@@ -9,6 +9,7 @@ Feito para o tablet Samsung Galaxy Tab S10 Lite, deitado ou em pé.
 - **v0.02** – login com e-mail e senha, sincronização entre aparelhos pelo Supabase (com cópia no aparelho para usar sem internet), ficha do aluno, carômetro e rascunho de relatório individual.
 - **v0.03** – grade horária editável (40h/30h/20h, jornada e total da semana), planejamento da aula no modelo do planejamento docente, aula dupla ou simples no diário e app instalável que abre sem internet.
 - **v0.04** – plano de aula igual ao do portal (previsto e realizado), aba Planejamento mensal com alinhamento às aulas dadas, relatório da turma, mensagem para a família, busca de aluno, aniversariantes, aviso de chamada pendente, desfazer, cópias semanais na nuvem e rotina que mantém o Supabase ativo.
+- **v0.05** – o app passa a se chamar **Caderneta**, com logo nova (o “C” sendo escrito a lápis numa folha quadriculada com argolas) no ícone do tablet, na aba do navegador e no cabeçalho.
 
 ## Privacidade
 
