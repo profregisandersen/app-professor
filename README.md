@@ -10,6 +10,7 @@ Feito para o tablet Samsung Galaxy Tab S10 FE+, deitado ou em pé.
 - **v0.03** – grade horária editável (40h/30h/20h, jornada e total da semana), planejamento da aula no modelo do planejamento docente, aula dupla ou simples no diário e app instalável que abre sem internet.
 - **v0.04** – plano de aula igual ao do portal (previsto e realizado), aba Planejamento mensal com alinhamento às aulas dadas, relatório da turma, mensagem para a família, busca de aluno, aniversariantes, aviso de chamada pendente, desfazer, cópias semanais na nuvem e rotina que mantém o Supabase ativo.
 - **v0.05** – o app passa a se chamar **Caderneta**, com logo nova (o “C” sendo escrito a lápis numa folha quadriculada com argolas) no ícone do tablet, na aba do navegador e no cabeçalho.
+- **v0.06** – ajustes para combinar com o Portal do Professor: número de chamada em cada aluno (a lista copiada do portal entra com os números), tipos de aula iguais aos do portal (Teórica, Prática, Laboratório, Estágio), campo Observação no plano de aula, faltas com o número de chamada no Resumo do dia e o botão “Notas para o portal” (AV1 = prova, AV2 = portfólio).
 
 ## Privacidade
 
