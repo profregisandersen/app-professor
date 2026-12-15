@@ -1,7 +1,7 @@
 // Caderneta — funciona sem internet.
 // A página principal vem da rede quando há conexão (para receber atualizações) e do cache quando não há.
 // Bibliotecas, fontes e ícones vêm do cache. O Supabase nunca passa pelo cache.
-const CACHE = 'app-prof-v0.07';
+const CACHE = 'app-prof-v0.08';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './logo.svg',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'];
 

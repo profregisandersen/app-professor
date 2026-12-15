@@ -12,6 +12,7 @@ Feito para o tablet Samsung Galaxy Tab S10 FE+, deitado ou em pé.
 - **v0.05** – o app passa a se chamar **Caderneta**, com logo nova (o “C” sendo escrito a lápis numa folha quadriculada com argolas) no ícone do tablet, na aba do navegador e no cabeçalho.
 - **v0.06** – ajustes para combinar com o Portal do Professor: número de chamada em cada aluno (a lista copiada do portal entra com os números), tipos de aula iguais aos do portal (Teórica, Prática, Laboratório, Estágio), campo Observação no plano de aula, faltas com o número de chamada no Resumo do dia e o botão “Notas para o portal” (AV1 = prova, AV2 = portfólio).
 - **v0.07** – o ponto extra passa a entrar somado na AV2 em “Notas para o portal”, com o detalhe portfólio + extra e um aviso quando a AV2 passa de 60.
+- **v0.08** – regra do excesso: o que passar de 60 na AV2 vai para a AV1; se a AV1 já estiver em 40, a sobra não vai para o portal, mas o ponto extra continua inteiro na Caderneta.
 
 ## Privacidade
 
